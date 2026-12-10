@@ -1,0 +1,212 @@
+/**
+ * Mirrors of the API enums (Termorai.Domain.Shared/Enums). The API serializes enums as numbers and accepts numbers
+ * or names; dictionary keys that are enums arrive as names (see `countsByName`).
+ */
+type ValueOf<T> = T[keyof T];
+
+export const AiOperation = {
+  TextExtraction: 1,
+  Embedding: 2,
+  FieldExtraction: 3,
+  AssistantAnswer: 4,
+} as const;
+export type AiOperation = ValueOf<typeof AiOperation>;
+
+export const AnswerStatus = { Pending: 1, Processing: 2, Completed: 3, Failed: 4 } as const;
+export type AnswerStatus = ValueOf<typeof AnswerStatus>;
+
+export const AuditAction = {
+  CollectionCreated: 1,
+  CollectionUpdated: 2,
+  CollectionArchived: 3,
+  CollectionAccessChanged: 4,
+  DocumentUploaded: 10,
+  DocumentVersionUploaded: 11,
+  DocumentDownloaded: 12,
+  DocumentArchived: 13,
+  DocumentDeleted: 14,
+  ProcessingRetried: 20,
+  FieldConfirmed: 30,
+  FieldCorrected: 31,
+  FieldRejected: 32,
+  FindingStatusChanged: 40,
+  FindingAssigned: 41,
+  RiskRuleChanged: 42,
+  ReviewCreated: 50,
+  ReviewStatusChanged: 51,
+  ReviewAssigned: 52,
+  VersionChangeReviewed: 53,
+  MemberInvited: 60,
+  MemberRoleChanged: 61,
+  MemberDeactivated: 62,
+  SettingsChanged: 63,
+} as const;
+export type AuditAction = ValueOf<typeof AuditAction>;
+
+export const ChangeType = { Unchanged: 0, Added: 1, Removed: 2, Modified: 3 } as const;
+export type ChangeType = ValueOf<typeof ChangeType>;
+
+export const ClauseType = {
+  Term: 1,
+  Renewal: 2,
+  Termination: 3,
+  Payment: 4,
+  PriceAdjustment: 5,
+  Penalty: 6,
+  Liability: 7,
+  Indemnity: 8,
+  Confidentiality: 9,
+  DataProtection: 10,
+  IntellectualProperty: 11,
+  GoverningLaw: 12,
+  Assignment: 13,
+  ForceMajeure: 14,
+  DisputeResolution: 15,
+  Other: 99,
+} as const;
+export type ClauseType = ValueOf<typeof ClauseType>;
+
+export const ContractCategory = {
+  Supplier: 1,
+  Employment: 2,
+  Sales: 3,
+  NonDisclosure: 4,
+  Service: 5,
+  Lease: 6,
+  Other: 99,
+} as const;
+export type ContractCategory = ValueOf<typeof ContractCategory>;
+
+/** Contracts get field extraction and risk rules; general documents (policies, procedures) are only indexed. Fixed at creation. */
+export const CollectionKind = { Contracts: 1, General: 2 } as const;
+export type CollectionKind = ValueOf<typeof CollectionKind>;
+
+/** Restricted: added members only. AllMembers: every member of the workspace, also those who join later. */
+export const CollectionVisibility = { Restricted: 1, AllMembers: 2 } as const;
+export type CollectionVisibility = ValueOf<typeof CollectionVisibility>;
+
+/** Workspace: every document the asking user may read, resolved again for each question. */
+export const ConversationScope = { Document: 1, Collection: 2, Workspace: 3 } as const;
+export type ConversationScope = ValueOf<typeof ConversationScope>;
+
+export const DocumentStatus = {
+  Uploaded: 1,
+  Queued: 2,
+  Extracting: 3,
+  Indexing: 4,
+  Analyzing: 5,
+  Ready: 6,
+  PartiallyReady: 7,
+  Failed: 8,
+  Archived: 9,
+} as const;
+export type DocumentStatus = ValueOf<typeof DocumentStatus>;
+
+export const ExtractionQuality = { Low: 1, Medium: 2, High: 3 } as const;
+export type ExtractionQuality = ValueOf<typeof ExtractionQuality>;
+
+export const FieldReviewAction = { Confirm: 1, Correct: 2, Reject: 3 } as const;
+export type FieldReviewAction = ValueOf<typeof FieldReviewAction>;
+
+export const FieldReviewStatus = {
+  Unreviewed: 1,
+  Confirmed: 2,
+  Corrected: 3,
+  Rejected: 4,
+  NotFound: 5,
+} as const;
+export type FieldReviewStatus = ValueOf<typeof FieldReviewStatus>;
+
+export const FieldValueType = {
+  Text: 1,
+  Date: 2,
+  Number: 3,
+  Money: 4,
+  Duration: 5,
+  Boolean: 6,
+  Currency: 7,
+  PartyList: 8,
+} as const;
+export type FieldValueType = ValueOf<typeof FieldValueType>;
+
+export const FindingSource = { Rule: 1, Ai: 2 } as const;
+export type FindingSource = ValueOf<typeof FindingSource>;
+
+export const LiveEventKind = { DocumentProcessing: 0, AssistantAnswer: 1 } as const;
+export type LiveEventKind = ValueOf<typeof LiveEventKind>;
+
+export const MessageRole = { User: 1, Assistant: 2 } as const;
+export type MessageRole = ValueOf<typeof MessageRole>;
+
+export const ProcessingRunStatus = {
+  Pending: 1,
+  Processing: 2,
+  Completed: 3,
+  CompletedWithWarnings: 4,
+  Failed: 5,
+} as const;
+export type ProcessingRunStatus = ValueOf<typeof ProcessingRunStatus>;
+
+export const ProcessingStage = {
+  TextExtraction: 1,
+  Embedding: 2,
+  FieldExtraction: 3,
+  RiskEvaluation: 4,
+  Completed: 5,
+} as const;
+export type ProcessingStage = ValueOf<typeof ProcessingStage>;
+
+export const ReviewTaskStatus = {
+  Draft: 1,
+  InReview: 2,
+  ChangesRequested: 3,
+  Approved: 4,
+  Rejected: 5,
+  Archived: 6,
+} as const;
+export type ReviewTaskStatus = ValueOf<typeof ReviewTaskStatus>;
+
+export const RiskFindingStatus = { Open: 1, Accepted: 2, Dismissed: 3, Resolved: 4, NeedsReview: 5 } as const;
+export type RiskFindingStatus = ValueOf<typeof RiskFindingStatus>;
+
+export const RiskRuleType = {
+  MissingEndDate: 1,
+  AutoRenewalShortNotice: 2,
+  UnlimitedLiability: 3,
+  UnilateralPriceChange: 4,
+  MissingDataProtection: 5,
+  LongPaymentTerm: 6,
+  BroadTerminationPenalty: 7,
+  ConflictingDates: 8,
+} as const;
+export type RiskRuleType = ValueOf<typeof RiskRuleType>;
+
+export const RiskSeverity = { Info: 1, Low: 2, Medium: 3, High: 4, Critical: 5 } as const;
+export type RiskSeverity = ValueOf<typeof RiskSeverity>;
+
+export const SearchMode = { Keyword: 1, Semantic: 2, Hybrid: 3 } as const;
+export type SearchMode = ValueOf<typeof SearchMode>;
+
+export const WorkspaceRole = {
+  TenantAdmin: 1,
+  ContractManager: 2,
+  Reviewer: 3,
+  Reader: 4,
+  Auditor: 5,
+} as const;
+export type WorkspaceRole = ValueOf<typeof WorkspaceRole>;
+
+/**
+ * System.Text.Json writes enum dictionary keys as member names (`{ "Ready": 3 }`); this reads such a dictionary
+ * back by value, with 0 for the members it leaves out.
+ */
+export const countsByName = <T extends Record<string, number>>(
+  enumObject: T,
+  counts: Partial<Record<string, number>> | null | undefined,
+): Map<T[keyof T], number> =>
+  new Map(
+    (Object.keys(enumObject) as (keyof T & string)[]).map((key) => [
+      enumObject[key],
+      counts?.[key] ?? counts?.[key.charAt(0).toLowerCase() + key.slice(1)] ?? 0,
+    ]),
+  );

@@ -1,0 +1,51 @@
+import type { WorkspaceRole } from '@/shared/domain/enums';
+
+/** WorkspaceMembershipDto: one of the signed-in user's workspaces. */
+export interface WorkspaceMembership {
+  tenantId: string;
+  workspaceName: string | null;
+  role: WorkspaceRole;
+  joinedAt: string;
+}
+
+/** WorkspaceMemberDto: a member as the workspace's admins see it. */
+export interface WorkspaceMember {
+  id: string;
+  userId: string;
+  userName: string | null;
+  email: string | null;
+  fullName: string | null;
+  role: WorkspaceRole;
+  joinedAt: string;
+  isActive: boolean;
+}
+
+export interface WorkspaceInvitation {
+  id: string;
+  tenantId: string;
+  email: string;
+  role: WorkspaceRole;
+  expiresAt: string;
+  isAccepted: boolean;
+  isRevoked: boolean;
+  /** The raw token, returned only when the invitation is created. */
+  token: string | null;
+}
+
+export interface WorkspaceInvitationCreateInput {
+  email: string;
+  role: WorkspaceRole;
+  validityHours?: number | null;
+}
+
+export interface WorkspaceSettings {
+  maxUploadSizeInMegabytes: number;
+  archivedRetentionDays: number;
+  hardMaxUploadSizeInMegabytes: number;
+  supportedExtensions: string[];
+}
+
+export interface WorkspaceSettingsUpdateInput {
+  maxUploadSizeInMegabytes: number;
+  archivedRetentionDays: number;
+}

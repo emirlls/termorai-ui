@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Termorai tokens. Warm paper and ledger-green ink rather than neutral greys; deep green for actions, brass for the
+ * one highlight that marks "needs a human" (unreviewed AI values, open findings). Status colours stay quiet.
+ */
+:root {
+  --background: #f4f3ee;
+  --surface: #ffffff;
+  --surface-2: #efeee7;
+  --surface-3: #e4e3da;
+  --border: #e0ded4;
+  --border-strong: #c9c6b8;
+  --foreground: #17211f;
+  --muted: #56625e;
+  --subtle: #8a938f;
+  --primary: #1d4f47;
+  --primary-hover: #163d37;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgba(29, 79, 71, 0.09);
+  --accent: #c8932f;
+  --accent-soft: rgba(200, 147, 47, 0.15);
+  --success: #2f7d4f;
+  --success-soft: rgba(47, 125, 79, 0.11);
+  --danger: #b8384a;
+  --danger-soft: rgba(184, 56, 74, 0.1);
+  --warning: #a8670c;
+  --warning-soft: rgba(168, 103, 12, 0.12);
+  --info: #2f6f9c;
+  --info-soft: rgba(47, 111, 156, 0.11);
+  --ring: rgba(29, 79, 71, 0.4);
+  --shadow-color: 160 25% 18%;
+  --route: #1d4f47;
+  --card-highlight: rgba(255, 255, 255, 0.7);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0c1312;
+  --surface: #121b19;
+  --surface-2: #182421;
+  --surface-3: #20302c;
+  --border: #22312d;
+  --border-strong: #31453f;
+  --foreground: #e6ece9;
+  --muted: #9aa8a3;
+  --subtle: #6c7a75;
+  --primary: #5fbfa9;
+  --primary-hover: #7fd0bd;
+  --primary-foreground: #0c1312;
+  --primary-soft: rgba(95, 191, 169, 0.14);
+  --accent: #e0b456;
+  --accent-soft: rgba(224, 180, 86, 0.15);
+  --success: #4fc286;
+  --success-soft: rgba(79, 194, 134, 0.13);
+  --danger: #ef6b7d;
+  --danger-soft: rgba(239, 107, 125, 0.14);
+  --warning: #eaa646;
+  --warning-soft: rgba(234, 166, 70, 0.14);
+  --info: #64ade0;
+  --info-soft: rgba(100, 173, 224, 0.14);
+  --ring: rgba(95, 191, 169, 0.5);
+  --shadow-color: 160 60% 3%;
+  --route: #5fbfa9;
+  --card-highlight: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-ring: var(--ring);
+
+  --shadow-card:
+    inset 0 1px 0 var(--card-highlight), 0 1px 2px hsl(var(--shadow-color) / 0.05),
+    0 8px 24px -10px hsl(var(--shadow-color) / 0.14);
+  --shadow-pop: 0 16px 48px -12px hsl(var(--shadow-color) / 0.35);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-scale-in: scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-draw-route: draw-route 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-rise: rise 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-tick-in: tick-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-drawer-in: drawer-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-grow-x: grow-x 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+  @keyframes tick-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes drift {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes draw-route {
+    from {
+      stroke-dashoffset: var(--route-length, 1000);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-height: 100dvh;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--primary-soft);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Faint ruled grid behind the auth hero and empty states, as on ledger paper. */
+@utility chart-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--route) 9%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Soft backdrop behind heroes: the brand green fading out, with a little brass in the corner. */
+@utility landing-horizon {
+  background:
+    radial-gradient(
+      70% 60% at 75% 10%,
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(40% 40% at 10% 90%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%);
+}
+
+/*
+ * Page entrance: the blocks of a page rise in one after another, once, when the route changes. Only the first
+ * blocks are delayed, so long pages never wait. "backwards" fill keeps no transform on the element afterwards
+ * (a lingering transform would trap fixed-position children such as dialogs).
+ */
+@layer components {
+  .stagger-in > * > * {
+    animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .stagger-in > * > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .stagger-in > * > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .stagger-in > * > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .stagger-in > * > :nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+}

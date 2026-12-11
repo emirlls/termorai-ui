@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/Button';
 import { Field } from '@/shared/ui/Form';
 import { EmptyState, ErrorState, SectionTitle, Skeleton } from '@/shared/ui/States';
 import { useDocumentObligations } from '../queries';
+import { DocumentProposals } from './DocumentProposals';
 import { ObligationCard } from './ObligationCard';
 import { ObligationFormDialog } from './ObligationFormDialog';
 
@@ -43,6 +44,7 @@ export function DocumentObligations({
 
   return (
     <div className="space-y-4">
+      <DocumentProposals documentId={documentId} archived={archived} />
       <SectionTitle
         action={
           !archived && (

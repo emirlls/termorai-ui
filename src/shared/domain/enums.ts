@@ -51,6 +51,10 @@ export const AuditAction = {
   ObligationDeleted: 74,
   ObligationEvidenceAdded: 75,
   ObligationEvidenceRemoved: 76,
+  ObligationProposalApproved: 77,
+  ObligationProposalRejected: 78,
+  ObligationProposalFlagged: 79,
+  ObligationProposalEdited: 80,
 } as const;
 export type AuditAction = ValueOf<typeof AuditAction>;
 
@@ -148,6 +152,7 @@ export const LiveEventKind = {
   AssistantAnswer: 1,
   ObligationDue: 2,
   ObligationOverdue: 3,
+  ObligationSuggestions: 4,
 } as const;
 export type LiveEventKind = ValueOf<typeof LiveEventKind>;
 
@@ -155,7 +160,8 @@ export type LiveEventKind = ValueOf<typeof LiveEventKind>;
 export const ObligationKind = { Custom: 0, ContractExpiry: 1, RenewalNoticeDeadline: 2 } as const;
 export type ObligationKind = ValueOf<typeof ObligationKind>;
 
-export const ObligationSource = { Derived: 0, Manual: 1 } as const;
+/** Proposal: suggested by the AI from a clause and approved by a person; edited like a manual one. */
+export const ObligationSource = { Derived: 0, Manual: 1, Proposal: 2 } as const;
 export type ObligationSource = ValueOf<typeof ObligationSource>;
 
 /** Overdue is not a status: an open obligation whose due date has passed. */
@@ -164,6 +170,52 @@ export type ObligationStatus = ValueOf<typeof ObligationStatus>;
 
 export const ObligationRecurrence = { None: 0, Monthly: 1, Quarterly: 2, Yearly: 3 } as const;
 export type ObligationRecurrence = ValueOf<typeof ObligationRecurrence>;
+
+/** What an obligation is about; drives the default priority of an AI suggestion. */
+export const ObligationCategory = {
+  Other: 0,
+  Renewal: 1,
+  Termination: 2,
+  Pricing: 3,
+  Payment: 4,
+  Delivery: 5,
+  Sla: 6,
+  Reporting: 7,
+  Maintenance: 8,
+  Compliance: 9,
+  Penalties: 10,
+  Confidentiality: 11,
+  Insurance: 12,
+  Audit: 13,
+} as const;
+export type ObligationCategory = ValueOf<typeof ObligationCategory>;
+
+export const ObligationPriority = { Low: 0, Medium: 1, High: 2 } as const;
+export type ObligationPriority = ValueOf<typeof ObligationPriority>;
+
+/** Which side of the contract must act: the workspace's company, the other party, or both. */
+export const ResponsibleParty = { Unknown: 0, Us: 1, Counterparty: 2, Both: 3 } as const;
+export type ResponsibleParty = ValueOf<typeof ResponsibleParty>;
+
+/** Only a person's approval turns an AI suggestion into an obligation. */
+export const ObligationProposalStatus = {
+  Pending: 0,
+  NeedsReview: 1,
+  Approved: 2,
+  Rejected: 3,
+  Superseded: 4,
+} as const;
+export type ObligationProposalStatus = ValueOf<typeof ObligationProposalStatus>;
+
+/** What a reviewer should check before approving a suggestion (flags; the API sends them one by one). */
+export const ProposalAmbiguity = {
+  NoDate: 1,
+  UnresolvedReference: 2,
+  HoursDeadline: 4,
+  LooseQuote: 8,
+  PartyUnclear: 16,
+} as const;
+export type ProposalAmbiguity = ValueOf<typeof ProposalAmbiguity>;
 
 /** What a manual obligation's date is counted from: a fixed date or a contract date field. */
 export const ObligationAnchor = { FixedDate: 0, StartDate: 1, EffectiveDate: 2, EndDate: 3 } as const;

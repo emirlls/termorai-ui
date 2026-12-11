@@ -43,6 +43,7 @@ export const ObligationPermissions = {
   Default: name('Obligations', 'Default'),
   Complete: name('Obligations', 'Complete'),
   Assign: name('Obligations', 'Assign'),
+  Review: name('Obligations', 'Review'),
   Manage: name('Obligations', 'Manage'),
 } as const;
 

@@ -173,3 +173,15 @@ export const useApproveProposal = () => {
     t('suggestions.approved'),
   );
 };
+
+/** Accepting carries out what the contract fields call for; declining keeps the date and is not asked again. */
+export const useDecideObligationChange = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; accept: boolean }) =>
+      input.accept
+        ? obligationApi.acceptChange(tenantId, input.id)
+        : obligationApi.declineChange(tenantId, input.id),
+    t('obligations.change.decided'),
+  );
+};

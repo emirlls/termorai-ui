@@ -1,4 +1,5 @@
 import {
+  AlertTriangle,
   CalendarCheck,
   CalendarClock,
   ClipboardCheck,
@@ -96,6 +97,14 @@ export function WorkspaceDashboard() {
                 description={t('dashboard.obligationsText')}
                 actions={
                   <div className="flex flex-wrap items-center gap-2">
+                    {data.pendingObligationChanges > 0 && (
+                      <Link to={paths.obligationChanges}>
+                        <Badge tone="warning">
+                          <AlertTriangle />{' '}
+                          {t('dashboard.pendingChanges', { count: data.pendingObligationChanges })}
+                        </Badge>
+                      </Link>
+                    )}
                     {data.pendingObligationSuggestions > 0 && (
                       <Link to={paths.suggestions}>
                         <Badge tone="primary">

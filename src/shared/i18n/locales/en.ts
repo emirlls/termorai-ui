@@ -167,6 +167,10 @@ export const en: Translation = {
       done: '“{{subject}}”: the AI suggested obligations; they wait for your review.',
       failed: '“{{subject}}”: the AI suggested obligations; they wait for your review.',
     },
+    ObligationChanges: {
+      done: '“{{subject}}”: the contract fields changed; an obligation update waits for your approval.',
+      failed: '“{{subject}}”: the contract fields changed; an obligation update waits for your approval.',
+    },
   },
   pages: {
     goHome: 'Back to home',
@@ -288,6 +292,7 @@ export const en: Translation = {
     obligationsText: 'Things to do in the next 30 days.',
     overdueObligations: '{{count}} overdue',
     pendingSuggestions: '{{count}} AI suggestions waiting',
+    pendingChanges: '{{count}} changes waiting',
     noObligations: 'No open obligations in the next 30 days.',
     allObligations: 'All obligations',
   },
@@ -518,7 +523,7 @@ export const en: Translation = {
     emptyText: 'No obligation matches the filters.',
     forDocument: 'Obligations of this contract',
     forDocumentText:
-      'Expiry and notice dates are computed from the contract fields with fixed rules; correcting a field moves the date. Add other duties, such as reports, by hand.',
+      'Expiry and notice dates are computed from the contract fields with fixed rules; correcting a field proposes the new date for your approval. Add other duties, such as reports, by hand.',
     noneForDocument: 'No obligations yet',
     noneForDocumentText:
       'Without a readable end date no deadline can be computed; check the fields or add the obligation by hand.',
@@ -528,6 +533,21 @@ export const en: Translation = {
     category: 'Category',
     priority: 'Priority',
     responsibleParty: 'Responsible party',
+    change: {
+      title: 'The contract fields changed',
+      reschedule: 'The new fields give {{to}} instead of {{from}}. The current date stays until you accept.',
+      removal: 'The new fields no longer give this deadline. Accepting removes the obligation.',
+      businessDays: 'The weekend and holiday rule applies to the new date too.',
+      detected: 'Noticed on {{date}}.',
+      askManager: 'Someone who manages obligations will decide.',
+      accept: 'Update the date',
+      remove: 'Remove the obligation',
+      keep: 'Keep the current date',
+      removeTitle: 'Remove the obligation?',
+      removeText: '“{{name}}” and its evidence files will be removed. This cannot be undone.',
+      decided: 'Decision saved.',
+      only: 'Changes waiting for a decision',
+    },
     verified: 'From verified fields',
     unverified: 'From unverified fields',
     from: 'Source:',
@@ -585,7 +605,7 @@ export const en: Translation = {
     assigneeCount: '{{count}} chosen (at most {{max}}).',
     dateFrom: 'Date based on',
     relativeHint:
-      'The date is counted from the contract field and moves when the field is corrected. A relative date does not repeat.',
+      'The date is counted from the contract field and is proposed again for your approval when the field is corrected. A relative date does not repeat.',
     offsetAmount: 'Amount',
     offsetUnit: 'Unit',
     offsetDirection: 'Direction',
@@ -1186,6 +1206,8 @@ export const en: Translation = {
       ObligationProposalRejected: 'AI suggestion rejected',
       ObligationProposalFlagged: 'AI suggestion flagged for review',
       ObligationProposalEdited: 'AI suggestion edited',
+      ObligationChangeAccepted: 'Obligation change accepted',
+      ObligationChangeDeclined: 'Obligation change declined',
     },
   },
 };

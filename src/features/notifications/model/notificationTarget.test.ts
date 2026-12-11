@@ -23,4 +23,10 @@ describe('notificationTarget', () => {
       notificationTarget({ kind: LiveEventKind.ObligationOverdue, subjectId: 'd1', tenantId: 'w1' }),
     ).toEqual({ path: '/documents/d1?tab=obligations', tenantId: 'w1' });
   });
+
+  it('opens the obligations of the document whose fields changed', () => {
+    expect(
+      notificationTarget({ kind: LiveEventKind.ObligationChanges, subjectId: 'd1', tenantId: 'w1' }),
+    ).toEqual({ path: '/documents/d1?tab=obligations', tenantId: 'w1' });
+  });
 });

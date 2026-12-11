@@ -1,5 +1,6 @@
 import { CalendarCheck, CalendarDays } from 'lucide-react';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { DepartmentSelect } from '@/features/departments/components/DepartmentSelect';
 import { useDepartments } from '@/features/departments/queries';
@@ -20,21 +21,28 @@ import { useObligations } from '../queries';
 import type { ObligationListInput } from '../types';
 
 type View = 'list' | 'calendar' | 'report';
-type StatusFilter = ObligationStatus | '' | 'overdue';
+/** `changes`: obligations whose contract fields changed and wait for a decision (`?filter=changes`). */
+type StatusFilter = ObligationStatus | '' | 'overdue' | 'changes';
+const isSpecial = (value: string): value is '' | 'overdue' | 'changes' =>
+  value === '' || value === 'overdue' || value === 'changes';
 
 /** Contract deadlines across the documents the user may read: a list, soonest first, or a month calendar. */
 export default function ObligationsPage() {
   const { t } = useTranslation();
   useDocumentTitle(t('obligations.title'));
   const [view, setView] = useState<View>('list');
-  const [status, setStatus] = useState<StatusFilter>(ObligationStatus.Open);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [status, setStatus] = useState<StatusFilter>(
+    searchParams.get('filter') === 'changes' ? 'changes' : ObligationStatus.Open,
+  );
   const [assignedToMe, setAssignedToMe] = useState(false);
   const [departmentId, setDepartmentId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
   const hasDepartments = (useDepartments().data?.length ?? 0) > 0;
   const filter: ObligationListInput = {
-    status: status === '' || status === 'overdue' ? undefined : status,
+    status: typeof status === 'number' ? status : undefined,
     overdueOnly: status === 'overdue' || undefined,
+    pendingChangeOnly: status === 'changes' || undefined,
     assignedToMe,
     departmentId: departmentId ?? undefined,
   };
@@ -75,12 +83,14 @@ export default function ObligationsPage() {
               value={status}
               onChange={(e) => {
                 const value = e.target.value;
-                setStatus(value === '' || value === 'overdue' ? value : (Number(value) as ObligationStatus));
+                setStatus(isSpecial(value) ? value : (Number(value) as ObligationStatus));
                 setPage(1);
+                if (searchParams.has('filter')) setSearchParams({}, { replace: true });
               }}
             >
               <option value="">{t('obligations.allStatuses')}</option>
               <option value="overdue">{t('obligations.overdueOnly')}</option>
+              <option value="changes">{t('obligations.change.only')}</option>
               {enumValues(ObligationStatus).map((value) => (
                 <option key={value} value={value}>
                   {t(`enums.ObligationStatus.${enumName(ObligationStatus, value)}`)}

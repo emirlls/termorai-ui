@@ -3,6 +3,7 @@ import type {
   ExtractionQuality,
   ObligationAnchor,
   ObligationCategory,
+  ObligationChangeKind,
   ObligationKind,
   ObligationOffsetUnit,
   ObligationPriority,
@@ -60,6 +61,21 @@ export interface Obligation {
   sourceExcerpt: string | null;
   sourceClauseNumber: string | null;
   sourcePageNumber: number | null;
+  /** What the contract fields call for; the dates stay as they are until a person accepts it. */
+  pendingChange: ObligationPendingChange | null;
+}
+
+/** `scheduledDate` is the new date of a reschedule, before the business-day rule moves it. */
+export interface ObligationPendingChange {
+  kind: ObligationChangeKind;
+  scheduledDate: string | null;
+  detectedAt: string;
+}
+
+/** The obligation after an accepted change; none when the change removed it. */
+export interface ObligationChangeResult {
+  removed: boolean;
+  obligation: Obligation | null;
 }
 
 /** What it is about, how much it matters and which side must act. */
@@ -153,6 +169,7 @@ export interface ObligationListInput {
   dueFrom?: string;
   dueTo?: string;
   departmentId?: string;
+  pendingChangeOnly?: boolean;
   skipCount?: number;
   maxResultCount?: number;
 }

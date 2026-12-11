@@ -3,6 +3,7 @@ import type { PagedResult } from '@/shared/api/types';
 import type { ObligationStatus } from '@/shared/domain/enums';
 import type {
   Obligation,
+  ObligationChangeResult,
   ObligationCreateInput,
   ObligationEvidence,
   ObligationListInput,
@@ -26,6 +27,10 @@ export const obligationApi = {
     api.put<Obligation>(`${TERMORAI}/obligations/${id}`, input, { tenantId }),
   updateStatus: (tenantId: string, id: string, status: ObligationStatus, note: string | null) =>
     api.put<Obligation>(`${TERMORAI}/obligations/${id}/status`, { status, note }, { tenantId }),
+  acceptChange: (tenantId: string, id: string) =>
+    api.post<ObligationChangeResult>(`${TERMORAI}/obligations/${id}/change/accept`, undefined, { tenantId }),
+  declineChange: (tenantId: string, id: string) =>
+    api.post<Obligation>(`${TERMORAI}/obligations/${id}/change/decline`, undefined, { tenantId }),
   assign: (tenantId: string, id: string, assigneeUserIds: string[]) =>
     api.put<Obligation>(`${TERMORAI}/obligations/${id}/assignee`, { assigneeUserIds }, { tenantId }),
   remove: (tenantId: string, id: string) => api.delete<void>(`${TERMORAI}/obligations/${id}`, { tenantId }),

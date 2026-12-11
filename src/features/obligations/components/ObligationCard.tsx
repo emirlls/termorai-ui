@@ -40,6 +40,7 @@ import { useObligationName } from '../useObligationName';
 import { AssigneesDialog } from './AssigneesDialog';
 import { EvidenceList } from './EvidenceList';
 import { ObligationFormDialog } from './ObligationFormDialog';
+import { PendingChangeNotice } from './PendingChangeNotice';
 import { SourceQuote } from './SourceQuote';
 import { ObligationStatusDialog } from './ObligationStatusDialog';
 
@@ -147,6 +148,14 @@ export function ObligationCard({
         </div>
 
         <p className="font-medium">{name(obligation)}</p>
+
+        {obligation.pendingChange && (
+          <PendingChangeNotice
+            obligation={obligation}
+            change={obligation.pendingChange}
+            canDecide={canManage}
+          />
+        )}
 
         {obligation.responsibleParty !== ResponsibleParty.Unknown && (
           <p className="text-xs text-muted">

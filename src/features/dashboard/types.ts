@@ -27,4 +27,6 @@ export interface Dashboard {
   upcomingObligations: Obligation[];
   /** AI-suggested obligations waiting for a decision; 0 for users who do not review them. */
   pendingObligationSuggestions: number;
+  /** Obligations whose contract fields changed and wait for a decision; 0 for users who cannot decide. */
+  pendingObligationChanges: number;
 }

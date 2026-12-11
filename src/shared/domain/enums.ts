@@ -55,6 +55,8 @@ export const AuditAction = {
   ObligationProposalRejected: 78,
   ObligationProposalFlagged: 79,
   ObligationProposalEdited: 80,
+  ObligationChangeAccepted: 81,
+  ObligationChangeDeclined: 82,
 } as const;
 export type AuditAction = ValueOf<typeof AuditAction>;
 
@@ -153,6 +155,7 @@ export const LiveEventKind = {
   ObligationDue: 2,
   ObligationOverdue: 3,
   ObligationSuggestions: 4,
+  ObligationChanges: 5,
 } as const;
 export type LiveEventKind = ValueOf<typeof LiveEventKind>;
 
@@ -189,6 +192,10 @@ export const ObligationCategory = {
   Audit: 13,
 } as const;
 export type ObligationCategory = ValueOf<typeof ObligationCategory>;
+
+/** What a change of the contract fields would do to an obligation computed from them. */
+export const ObligationChangeKind = { Reschedule: 0, Remove: 1 } as const;
+export type ObligationChangeKind = ValueOf<typeof ObligationChangeKind>;
 
 export const ObligationPriority = { Low: 0, Medium: 1, High: 2 } as const;
 export type ObligationPriority = ValueOf<typeof ObligationPriority>;

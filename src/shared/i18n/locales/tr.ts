@@ -1210,6 +1210,123 @@ export const tr = {
       ObligationChangeDeclined: 'Yükümlülük değişikliği reddedildi',
     },
   },
+  welcome: {
+    pageTitle: 'Sözleşme takibi, kanıtıyla',
+    nav: {
+      label: 'Sayfa bölümleri',
+      journey: 'Nasıl çalışır',
+      features: 'Ekranlar',
+      trust: 'Güvence',
+      guide: 'Kılavuz',
+      signIn: 'Giriş yap',
+      register: 'Hesap oluştur',
+      openApp: 'Çalışma alanına git',
+    },
+    hero: {
+      title: 'Her sözleşme tarihi, dayandığı maddeyle takipte',
+      text: 'Termorai sözleşmelerinizi okur. Tarafları, tarihleri ve yükümlülükleri dayandığı madde ve sayfayla çıkarır, olası sorunları işaretler, son tarihleri hatırlatır. Kararı her zaman ekibiniz verir.',
+      primary: 'Hesap oluştur',
+      secondary: 'Giriş yap',
+      note: 'Yapay zekâ kendi sunucunuzda çalışır; belgeleriniz dışarı gönderilmez.',
+    },
+    specimen: {
+      label: 'Bir sözleşme maddesinin yükümlülüğe dönüşmesi',
+      document: 'Hizmet Sözleşmesi',
+      company: 'Leylek Teknoloji AŞ',
+      clause: 'Madde 3. Süre ve Yenileme',
+      sentence1: 'Sözleşme 01.01.2026 tarihinde başlar ve',
+      highlight: '31.12.2027 tarihinde sona erer.',
+      sentence2:
+        'Taraflardan biri sona erme tarihinden en az 45 gün önce yazılı bildirimde bulunmadıkça sözleşme birer yıllık dönemler için uzar.',
+      field: 'Bitiş tarihi',
+      fieldValue: '31.12.2027',
+      source: 'Madde 3, sayfa 1',
+      unverified: 'Doğrulanmamış',
+      confirmed: 'Emir Leylek onayladı',
+      obligation: 'Yenilememe bildirimi için son gün',
+      obligationDate: '16 Kas 2027',
+      obligationRule: 'Bitişten 45 gün önce',
+    },
+    journey: {
+      title: 'Bir sözleşmenin yolu',
+      text: 'Yüklediğiniz her sözleşme aynı adımlardan geçer. Her adımın sonucunu görür, gerekirse düzeltirsiniz.',
+      upload: 'Yükle',
+      uploadText:
+        'PDF ya da DOCX sözleşmeyi bir koleksiyona yükleyin; yeni sürümler aynı belgenin altında toplanır.',
+      extract: 'Çıkar',
+      extractText: 'Taraflar, tarihler, ödeme ve sorumluluk alanları alıntısı ve sayfasıyla çıkarılır.',
+      flag: 'İşaretle',
+      flagText: 'Çalışma alanınızın risk kuralları olası sorunları bulgu olarak işaretler.',
+      review: 'İncele',
+      reviewText:
+        'Bir kişi her değeri onaylar, düzeltir ya da reddeder; onaylanmayan değer “doğrulanmamış” kalır.',
+      track: 'Takip et',
+      trackText:
+        'Bitiş ve bildirim tarihleri yükümlülüğe dönüşür, sorumluya atanır ve zamanında hatırlatılır.',
+    },
+    features: {
+      title: 'Ekibinizin her gün kullanacağı ekranlar',
+      text: 'Bir başlığa tıklayın, ilgili ekranı görün. Görüntüler örnek verilerle alınmıştır.',
+      tabsLabel: 'Ekranlar',
+      fields: 'Kanıtlı alanlar',
+      fieldsText:
+        'Her değerin yanında dayandığı alıntı ve sayfa durur. Tek tıkla metinde vurgulanmış hâlini görürsünüz.',
+      findings: 'Risk bulguları',
+      findingsText:
+        'Sınırsız sorumluluk, tek taraflı fiyat değişikliği, eksik bitiş tarihi gibi olası sorunlar önem derecesiyle listelenir.',
+      obligations: 'Yükümlülük takibi',
+      obligationsText:
+        'Sözleşme alanı değişince yeni tarih kendiliğinden uygulanmaz; değişiklik onayınıza sunulur.',
+      assistant: 'Asistan',
+      assistantText:
+        'Sözleşmelere soru sorun. Yanıt yalnızca belge metnine dayanır ve kaynak sayfayı gösterir.',
+    },
+    trust: {
+      title: 'Neden güvenebilirsiniz',
+      local: 'Yerel yapay zekâ',
+      localText: 'Modeller kendi sunucunuzda çalışır. Ücretli dış servis yok, belge dışarı çıkmaz.',
+      human: 'Son söz insanda',
+      humanText: 'Yapay zekânın bulduğu her değer, bir kişi onaylayana kadar “doğrulanmamış” görünür.',
+      cited: 'Her yanıt kaynaklı',
+      citedText: 'Kanıt bulunamazsa asistan tahmin yürütmez, “yeterli kanıt yok” der.',
+      audit: 'İz bırakan kararlar',
+      auditText:
+        'Onaylar, düzeltmeler ve rol değişiklikleri denetim kaydında kimin ne zaman yaptığıyla saklanır.',
+      disclaimer: 'Termorai hukuki görüş vermez; bulgular inceleme gerektiren olası sorunlardır.',
+    },
+    guide: {
+      title: 'Kısa kullanım kılavuzu',
+      text: 'İlk sözleşmenizden takip edilen ilk tarihe altı adım.',
+      whereLabel: 'Nerede',
+      join: 'Çalışma alanına katılın',
+      joinText:
+        'Hesap oluşturun ve yöneticinizin gönderdiği davet bağlantısıyla şirketinizin çalışma alanına girin.',
+      joinWhere: 'Hesap oluştur, ardından davet bağlantısı',
+      upload: 'Sözleşmeyi yükleyin',
+      uploadText:
+        'Belgeyi bir koleksiyona yükleyin. İşleme adımlarını belge sayfasından canlı izleyebilirsiniz.',
+      uploadWhere: 'Belgeler, Belge yükle',
+      confirm: 'Alanları onaylayın',
+      confirmText: 'Alanlar sekmesinde her değerin alıntısına bakın; doğruysa onaylayın, yanlışsa düzeltin.',
+      confirmWhere: 'Belge, Alanlar',
+      findings: 'Bulguları inceleyin',
+      findingsText:
+        'Olası sorunları bir sorumluya atayın ve durumunu değiştirin. Kuralları çalışma alanınıza göre ayarlayın.',
+      findingsWhere: 'Risk bulguları, Risk kuralları',
+      obligations: 'Yükümlülükleri atayın',
+      obligationsText:
+        'Tarihleri takvimde görün, sorumlu atayın, yapay zekânın önerdiği yükümlülükleri onaylayın.',
+      obligationsWhere: 'Yükümlülükler, AI yükümlülük önerileri',
+      ask: 'Asistana sorun',
+      askText:
+        'Bir belgeye, koleksiyona ya da tüm sözleşmelere soru sorun; yanıttaki kaynağa tıklayıp sayfayı açın.',
+      askWhere: 'Asistan',
+    },
+    cta: {
+      title: 'İlk sözleşmenizi yükleyin, tarihleri Termorai takip etsin',
+      text: 'Hesabınızı oluşturun ya da çalışma alanınıza giriş yapın.',
+    },
+  },
 };
 
 export type Translation = typeof tr;

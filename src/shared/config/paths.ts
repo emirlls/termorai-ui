@@ -1,5 +1,7 @@
 export const paths = {
   home: '/',
+  /** Public introduction: what Termorai is, its screens and a short guide. Guests land here from "/". */
+  welcome: '/welcome',
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',

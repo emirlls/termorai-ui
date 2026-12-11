@@ -12,20 +12,23 @@ export interface LiveEvent {
 }
 
 /**
- * The query roots each kind of work changes. A processed document changes its status, its fields and findings,
- * the workspace's overview and comparisons; an answer changes its conversation. Every feature keys its queries
- * `[root, tenantId, …]`, so a root covers all workspaces.
+ * The query roots each kind of work changes. A processed document changes its status, its fields, findings and
+ * obligations, the workspace's overview and comparisons; an answer changes its conversation; a reminder changes the
+ * obligations and the overview. Every feature keys its queries `[root, tenantId, …]`, so a root covers all workspaces.
  */
 const workKeys: Record<LiveEventKind, QueryKey[]> = {
   [LiveEventKind.DocumentProcessing]: [
     ['documents'],
     ['extraction'],
     ['risks'],
+    ['obligations'],
     ['comparison'],
     ['dashboard'],
     ['administration'],
   ],
   [LiveEventKind.AssistantAnswer]: [['conversations']],
+  [LiveEventKind.ObligationDue]: [['obligations'], ['dashboard']],
+  [LiveEventKind.ObligationOverdue]: [['obligations'], ['dashboard']],
 };
 
 /** The queries an event changes: the screens of its work, and the notifications. */

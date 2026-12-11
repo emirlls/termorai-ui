@@ -1,6 +1,7 @@
 import {
   Activity,
   Building2,
+  CalendarCheck,
   ClipboardCheck,
   FileText,
   FolderKanban,
@@ -24,6 +25,7 @@ import {
   AuditPermissions,
   CollectionPermissions,
   DocumentPermissions,
+  ObligationPermissions,
   PlatformPermissions,
   ReviewPermissions,
   RiskPermissions,
@@ -85,6 +87,12 @@ export function useNavigation(): NavSection[] {
             label: t('nav.collections'),
             icon: <FolderKanban />,
             visible: workspace.has(CollectionPermissions.Default),
+          },
+          {
+            to: paths.obligations,
+            label: t('nav.obligations'),
+            icon: <CalendarCheck />,
+            visible: workspace.has(ObligationPermissions.Default),
           },
           {
             to: paths.search,

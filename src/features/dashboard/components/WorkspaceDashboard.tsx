@@ -1,16 +1,19 @@
-import { CalendarClock, ClipboardCheck, FileText, ShieldAlert, UserCheck } from 'lucide-react';
+import { CalendarCheck, CalendarClock, ClipboardCheck, FileText, ShieldAlert, UserCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useWorkspacePermissions } from '@/features/auth/queries';
 import { DocumentStatusBadge } from '@/features/documents/components/DocumentStatusBadge';
 import { useFieldLabel } from '@/features/extraction/useFieldLabel';
+import { urgencyOf, urgencyTone } from '@/features/obligations/model/obligation';
+import { useObligationName } from '@/features/obligations/useObligationName';
 import { SeverityBadge } from '@/features/risks/components/SeverityBadge';
 import { useCurrentWorkspace } from '@/features/workspaces/queries';
 import { paths } from '@/shared/config/paths';
 import { countsByName, DocumentStatus, RiskSeverity } from '@/shared/domain/enums';
-import { ReviewPermissions, RiskPermissions } from '@/shared/domain/permissions';
+import { ObligationPermissions, ReviewPermissions, RiskPermissions } from '@/shared/domain/permissions';
 import { cn } from '@/shared/lib/cn';
 import { formatCalendarDate } from '@/shared/lib/datetime';
+import { Badge } from '@/shared/ui/Badge';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
 import { StatTile } from '@/shared/ui/StatTile';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
@@ -23,6 +26,7 @@ export function WorkspaceDashboard() {
   const permissions = useWorkspacePermissions();
   const dashboard = useDashboard();
   const fieldLabel = useFieldLabel();
+  const obligationName = useObligationName();
 
   const header = (
     <PageHeader
@@ -75,54 +79,109 @@ export function WorkspaceDashboard() {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <Card>
-          <CardHeader
-            icon={<CalendarClock />}
-            title={t('dashboard.upcoming')}
-            description={t('dashboard.upcomingText')}
-          />
-          <CardContent>
-            {data.upcomingExpirations.length === 0 ? (
-              <p className="text-sm text-muted">{t('dashboard.noUpcoming')}</p>
-            ) : (
-              <ul className="divide-y divide-border">
-                {data.upcomingExpirations.map((item) => (
-                  <li
-                    key={`${item.documentId}-${item.fieldKey}`}
-                    className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
-                  >
-                    <span
-                      className={cn(
-                        'grid size-12 shrink-0 place-items-center rounded-xl text-center text-xs leading-tight font-semibold',
-                        item.daysLeft <= 30 ? 'bg-danger-soft text-danger' : 'bg-warning-soft text-warning',
-                      )}
-                    >
-                      {t('dashboard.daysLeft', { count: item.daysLeft })}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <Link
-                        to={paths.document(item.documentId, 'fields')}
-                        className="block truncate font-medium hover:text-primary"
+        <div className="space-y-6">
+          {permissions.has(ObligationPermissions.Default) && (
+            <Card>
+              <CardHeader
+                icon={<CalendarCheck />}
+                title={t('dashboard.obligations')}
+                description={t('dashboard.obligationsText')}
+                actions={
+                  data.overdueObligations > 0 && (
+                    <Badge tone="danger">
+                      {t('dashboard.overdueObligations', { count: data.overdueObligations })}
+                    </Badge>
+                  )
+                }
+              />
+              <CardContent>
+                {data.upcomingObligations.length === 0 ? (
+                  <p className="text-sm text-muted">{t('dashboard.noObligations')}</p>
+                ) : (
+                  <ul className="divide-y divide-border">
+                    {data.upcomingObligations.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
                       >
-                        {item.title}
-                      </Link>
-                      <p className="text-xs text-muted">
-                        {fieldLabel(item.fieldKey)} · {formatCalendarDate(item.date)}
-                      </p>
-                    </div>
-                    {item.isHumanVerified ? (
-                      <span className="flex items-center gap-1 text-xs text-success">
-                        <UserCheck className="size-3.5" /> {t('dashboard.verified')}
+                        <Badge tone={urgencyTone(urgencyOf(item))} className="tabular-nums">
+                          {item.daysLeft === 0
+                            ? t('obligations.dueToday')
+                            : t('dashboard.daysLeft', { count: item.daysLeft })}
+                        </Badge>
+                        <div className="min-w-0 flex-1">
+                          <Link
+                            to={paths.document(item.documentId, 'obligations')}
+                            className="block truncate font-medium hover:text-primary"
+                          >
+                            {obligationName(item)}
+                          </Link>
+                          <p className="truncate text-xs text-muted">
+                            {item.documentTitle} · {formatCalendarDate(item.dueDate)}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link
+                  to={paths.obligations}
+                  className="mt-3 inline-block text-sm text-primary hover:underline"
+                >
+                  {t('dashboard.allObligations')}
+                </Link>
+              </CardContent>
+            </Card>
+          )}
+          <Card>
+            <CardHeader
+              icon={<CalendarClock />}
+              title={t('dashboard.upcoming')}
+              description={t('dashboard.upcomingText')}
+            />
+            <CardContent>
+              {data.upcomingExpirations.length === 0 ? (
+                <p className="text-sm text-muted">{t('dashboard.noUpcoming')}</p>
+              ) : (
+                <ul className="divide-y divide-border">
+                  {data.upcomingExpirations.map((item) => (
+                    <li
+                      key={`${item.documentId}-${item.fieldKey}`}
+                      className="flex flex-wrap items-center gap-3 py-3 first:pt-0 last:pb-0"
+                    >
+                      <span
+                        className={cn(
+                          'grid size-12 shrink-0 place-items-center rounded-xl text-center text-xs leading-tight font-semibold',
+                          item.daysLeft <= 30 ? 'bg-danger-soft text-danger' : 'bg-warning-soft text-warning',
+                        )}
+                      >
+                        {t('dashboard.daysLeft', { count: item.daysLeft })}
                       </span>
-                    ) : (
-                      <span className="text-xs text-warning">{t('dashboard.unverified')}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
+                      <div className="min-w-0 flex-1">
+                        <Link
+                          to={paths.document(item.documentId, 'fields')}
+                          className="block truncate font-medium hover:text-primary"
+                        >
+                          {item.title}
+                        </Link>
+                        <p className="text-xs text-muted">
+                          {fieldLabel(item.fieldKey)} · {formatCalendarDate(item.date)}
+                        </p>
+                      </div>
+                      {item.isHumanVerified ? (
+                        <span className="flex items-center gap-1 text-xs text-success">
+                          <UserCheck className="size-3.5" /> {t('dashboard.verified')}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-warning">{t('dashboard.unverified')}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        </div>
 
         <div className="space-y-6">
           <Card>

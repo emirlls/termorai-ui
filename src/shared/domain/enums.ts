@@ -25,6 +25,7 @@ export const AuditAction = {
   DocumentDownloaded: 12,
   DocumentArchived: 13,
   DocumentDeleted: 14,
+  DocumentDepartmentChanged: 15,
   ProcessingRetried: 20,
   FieldConfirmed: 30,
   FieldCorrected: 31,
@@ -40,6 +41,13 @@ export const AuditAction = {
   MemberRoleChanged: 61,
   MemberDeactivated: 62,
   SettingsChanged: 63,
+  DepartmentChanged: 64,
+  MemberDepartmentChanged: 65,
+  ObligationCreated: 70,
+  ObligationUpdated: 71,
+  ObligationStatusChanged: 72,
+  ObligationAssigned: 73,
+  ObligationDeleted: 74,
 } as const;
 export type AuditAction = ValueOf<typeof AuditAction>;
 
@@ -132,8 +140,27 @@ export type FieldValueType = ValueOf<typeof FieldValueType>;
 export const FindingSource = { Rule: 1, Ai: 2 } as const;
 export type FindingSource = ValueOf<typeof FindingSource>;
 
-export const LiveEventKind = { DocumentProcessing: 0, AssistantAnswer: 1 } as const;
+export const LiveEventKind = {
+  DocumentProcessing: 0,
+  AssistantAnswer: 1,
+  ObligationDue: 2,
+  ObligationOverdue: 3,
+} as const;
 export type LiveEventKind = ValueOf<typeof LiveEventKind>;
+
+/** ContractExpiry and RenewalNoticeDeadline are derived from the contract fields; Custom is entered by a person. */
+export const ObligationKind = { Custom: 0, ContractExpiry: 1, RenewalNoticeDeadline: 2 } as const;
+export type ObligationKind = ValueOf<typeof ObligationKind>;
+
+export const ObligationSource = { Derived: 0, Manual: 1 } as const;
+export type ObligationSource = ValueOf<typeof ObligationSource>;
+
+/** Overdue is not a status: an open obligation whose due date has passed. */
+export const ObligationStatus = { Open: 0, Completed: 1, Dismissed: 2 } as const;
+export type ObligationStatus = ValueOf<typeof ObligationStatus>;
+
+export const ObligationRecurrence = { None: 0, Monthly: 1, Quarterly: 2, Yearly: 3 } as const;
+export type ObligationRecurrence = ValueOf<typeof ObligationRecurrence>;
 
 export const MessageRole = { User: 1, Assistant: 2 } as const;
 export type MessageRole = ValueOf<typeof MessageRole>;
@@ -193,6 +220,8 @@ export const WorkspaceRole = {
   Reviewer: 3,
   Reader: 4,
   Auditor: 5,
+  DepartmentManager: 6,
+  Employee: 7,
 } as const;
 export type WorkspaceRole = ValueOf<typeof WorkspaceRole>;
 

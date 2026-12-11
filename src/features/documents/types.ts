@@ -12,6 +12,8 @@ export interface ContractDocument {
   creationTime: string;
   lastModificationTime: string | null;
   archivedAt: string | null;
+  /** The department responsible for the contract and its obligations. */
+  departmentId: string | null;
 }
 
 export interface DocumentVersion {

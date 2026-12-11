@@ -22,6 +22,7 @@ export const paths = {
   assistant: '/assistant',
   conversation: (id: string) => `/assistant/${id}`,
   findings: '/findings',
+  obligations: '/obligations',
   reviews: '/reviews',
   review: (id: string) => `/reviews/${id}`,
   rules: '/rules',
@@ -33,7 +34,15 @@ export const paths = {
 } as const;
 
 /** The sections of a document page. */
-export const documentTabs = ['overview', 'fields', 'risks', 'viewer', 'compare', 'reviews'] as const;
+export const documentTabs = [
+  'overview',
+  'fields',
+  'obligations',
+  'risks',
+  'viewer',
+  'compare',
+  'reviews',
+] as const;
 export type DocumentTab = (typeof documentTabs)[number];
 
 /** Builds /login?returnUrl=… so the user comes back to where they were. */

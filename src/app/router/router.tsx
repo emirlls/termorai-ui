@@ -6,6 +6,7 @@ import {
   AuditPermissions,
   CollectionPermissions,
   DocumentPermissions,
+  ObligationPermissions,
   PlatformPermissions,
   ReviewPermissions,
   RiskPermissions,
@@ -146,6 +147,13 @@ export const router = createBrowserRouter([
                     element: guarded(
                       AssistantPermissions.Default,
                       () => import('@/features/assistant/pages/AssistantPage'),
+                    ),
+                  },
+                  {
+                    path: '/obligations',
+                    element: guarded(
+                      ObligationPermissions.Default,
+                      () => import('@/features/obligations/pages/ObligationsPage'),
                     ),
                   },
                   {

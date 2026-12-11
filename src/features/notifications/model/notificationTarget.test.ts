@@ -17,4 +17,10 @@ describe('notificationTarget', () => {
       tenantId: 'w1',
     });
   });
+
+  it('opens the obligations of the document of a reminder', () => {
+    expect(
+      notificationTarget({ kind: LiveEventKind.ObligationOverdue, subjectId: 'd1', tenantId: 'w1' }),
+    ).toEqual({ path: '/documents/d1?tab=obligations', tenantId: 'w1' });
+  });
 });

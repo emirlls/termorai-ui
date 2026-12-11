@@ -1,5 +1,8 @@
 import type {
+  BusinessDayRule,
+  ObligationAnchor,
   ObligationKind,
+  ObligationOffsetUnit,
   ObligationRecurrence,
   ObligationSource,
   ObligationStatus,
@@ -15,15 +18,23 @@ export interface Obligation {
   /** Set for manual obligations; derived ones are named by their kind. */
   title: string | null;
   description: string | null;
-  /** Calendar date (DateOnly). */
+  /** The date the rules or a person gave (DateOnly), before the business-day rule moves it. */
+  scheduledDate: string;
+  /** The date to meet (DateOnly): the scheduled date moved off weekends and holidays when the rule says so. */
   dueDate: string;
   /** Negative once the due date has passed. */
   daysLeft: number;
   isOverdue: boolean;
+  businessDayRule: BusinessDayRule;
+  anchor: ObligationAnchor;
+  /** Signed: negative counts back from the anchor. */
+  offsetValue: number;
+  offsetUnit: ObligationOffsetUnit;
   recurrence: ObligationRecurrence;
   reminderDaysBefore: number;
   status: ObligationStatus;
-  assigneeUserId: string | null;
+  /** Nobody means the contract owner is responsible. */
+  assigneeUserIds: string[];
   /** Fields a derived obligation was computed from. */
   sourceFieldKeys: string[];
   /** Every source field was confirmed or corrected by a person. */
@@ -34,6 +45,16 @@ export interface Obligation {
   creationTime: string;
   /** The department of the contract. */
   departmentId: string | null;
+  evidence: ObligationEvidence[];
+}
+
+export interface ObligationEvidence {
+  id: string;
+  fileName: string;
+  contentType: string;
+  size: number;
+  uploadedByUserId: string;
+  creationTime: string;
 }
 
 export interface ObligationListInput {
@@ -48,23 +69,36 @@ export interface ObligationListInput {
   maxResultCount?: number;
 }
 
-export interface ObligationCreateInput {
+/** A fixed date, or a contract date moved by a signed offset; a relative obligation does not recur. */
+export interface ObligationScheduleInput {
+  anchor: ObligationAnchor;
+  /** Only for a fixed date. */
+  dueDate: string | null;
+  offsetValue: number;
+  offsetUnit: ObligationOffsetUnit;
+  businessDayRule: BusinessDayRule;
+}
+
+export interface ObligationCreateInput extends ObligationScheduleInput {
   documentId: string;
   title: string;
   description: string | null;
-  dueDate: string;
   recurrence: ObligationRecurrence;
   reminderDaysBefore: number;
-  assigneeUserId: string | null;
+  assigneeUserIds: string[];
 }
 
-/** Title, due date and recurrence are only sent for manual obligations. */
+/** Title, recurrence and schedule are only sent for manual obligations; the business-day rule for both. */
 export interface ObligationUpdateInput {
   title: string | null;
   description: string | null;
-  dueDate: string | null;
   recurrence: ObligationRecurrence | null;
   reminderDaysBefore: number;
+  businessDayRule: BusinessDayRule;
+  anchor: ObligationAnchor | null;
+  dueDate: string | null;
+  offsetValue: number | null;
+  offsetUnit: ObligationOffsetUnit | null;
 }
 
 export interface ObligationReportRow {

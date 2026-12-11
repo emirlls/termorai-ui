@@ -1,4 +1,14 @@
-import { CalendarClock, FileText, Pencil, Repeat, Trash2, UserCheck, UserRound } from 'lucide-react';
+import {
+  CalendarClock,
+  CalendarRange,
+  FileText,
+  Pencil,
+  Repeat,
+  Trash2,
+  UserCheck,
+  UserRound,
+  Users,
+} from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -6,7 +16,13 @@ import { useCurrentUser, useWorkspacePermissions } from '@/features/auth/queries
 import { useFieldLabel } from '@/features/extraction/useFieldLabel';
 import { useMemberNames, useWorkspaceMembers } from '@/features/workspaces/queries';
 import { paths } from '@/shared/config/paths';
-import { ObligationRecurrence, ObligationSource, ObligationStatus } from '@/shared/domain/enums';
+import {
+  ObligationAnchor,
+  ObligationOffsetUnit,
+  ObligationRecurrence,
+  ObligationSource,
+  ObligationStatus,
+} from '@/shared/domain/enums';
 import { DocumentPermissions, ObligationPermissions } from '@/shared/domain/permissions';
 import { formatCalendarDate, formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
@@ -14,43 +30,27 @@ import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
 import { Card, CardContent } from '@/shared/ui/Card';
 import { useConfirm } from '@/shared/ui/ConfirmDialog';
-import { Select } from '@/shared/ui/Form';
-import { urgencyOf, urgencyTone } from '../model/obligation';
-import { useAssignObligation, useDeleteObligation, useUpdateObligationStatus } from '../queries';
+import { splitOffset, urgencyOf, urgencyTone } from '../model/obligation';
+import { useDeleteObligation, useUpdateObligationStatus } from '../queries';
 import type { Obligation } from '../types';
 import { useObligationName } from '../useObligationName';
+import { AssigneesDialog } from './AssigneesDialog';
+import { EvidenceList } from './EvidenceList';
 import { ObligationFormDialog } from './ObligationFormDialog';
 import { ObligationStatusDialog } from './ObligationStatusDialog';
 
-/**
- * Everyone active for a contract manager; a department manager hands the department's obligations out only to
- * its members (the server enforces the same).
- */
-function AssigneePicker({ obligation, departmentOnly }: { obligation: Obligation; departmentOnly: boolean }) {
+/** "10 business days before the end date", or nothing for a fixed date. */
+function useScheduleText() {
   const { t } = useTranslation();
-  const members = useWorkspaceMembers();
-  const assign = useAssignObligation();
-  const userId = useCurrentUser()?.id;
-  const myDepartment = members.data?.find((member) => member.userId === userId)?.departmentId ?? null;
-  if (departmentOnly && (!myDepartment || obligation.departmentId !== myDepartment)) return null;
-  return (
-    <Select
-      aria-label={t('obligations.assignee')}
-      className="h-8 w-auto text-xs"
-      value={obligation.assigneeUserId ?? ''}
-      disabled={assign.isPending}
-      onChange={(e) => assign.mutate({ id: obligation.id, assigneeUserId: e.target.value || null })}
-    >
-      <option value="">{t('obligations.ownerByDefault')}</option>
-      {members.data
-        ?.filter((member) => member.isActive && (!departmentOnly || member.departmentId === myDepartment))
-        .map((member) => (
-          <option key={member.userId} value={member.userId}>
-            {member.fullName || member.userName || member.email}
-          </option>
-        ))}
-    </Select>
-  );
+  return (obligation: Obligation) => {
+    if (obligation.anchor === ObligationAnchor.FixedDate) return null;
+    const { amount, direction } = splitOffset(obligation.offsetValue);
+    return t(`obligations.relative.${direction}`, {
+      anchor: t(`obligations.anchorOf.${enumName(ObligationAnchor, obligation.anchor)}`),
+      amount,
+      unit: t(`obligations.unitShort.${enumName(ObligationOffsetUnit, obligation.offsetUnit)}`),
+    });
+  };
 }
 
 /** The countdown of an open obligation, or what happened to a closed one. */
@@ -89,6 +89,18 @@ export function ObligationCard({
     typeof ObligationStatus.Completed | typeof ObligationStatus.Dismissed | null
   >(null);
   const [editing, setEditing] = useState(false);
+  const [assigning, setAssigning] = useState(false);
+  const scheduleText = useScheduleText();
+  const members = useWorkspaceMembers();
+  const myDepartment = members.data?.find((member) => member.userId === userId)?.departmentId ?? null;
+  /** A department manager hands out only the obligations of their own department's contracts. */
+  const mayAssign =
+    canManage || (canAssign && myDepartment !== null && obligation.departmentId === myDepartment);
+  const assigneeNames = obligation.assigneeUserIds.map((id) =>
+    id === userId ? t('obligations.you') : (memberName(id) ?? t('obligations.someone')),
+  );
+  const schedule = scheduleText(obligation);
+  const moved = obligation.dueDate !== obligation.scheduledDate;
   const urgency = urgencyOf(obligation);
   const derived = obligation.source === ObligationSource.Derived;
   const open = obligation.status === ObligationStatus.Open;
@@ -122,6 +134,18 @@ export function ObligationCard({
 
         <p className="font-medium">{name(obligation)}</p>
 
+        {(schedule || moved) && (
+          <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted">
+            <CalendarRange className="size-3.5" />
+            {schedule}
+            {schedule && moved && ' · '}
+            {moved &&
+              t('obligations.movedFrom', {
+                date: formatCalendarDate(obligation.scheduledDate),
+              })}
+          </p>
+        )}
+
         {showDocument &&
           (canReadDocument ? (
             <Link
@@ -154,6 +178,8 @@ export function ObligationCard({
 
         {obligation.description && <p className="text-sm text-muted">{obligation.description}</p>}
 
+        <EvidenceList obligation={obligation} />
+
         {obligation.completedAt && (
           <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm">
             {t('obligations.lastDone', {
@@ -165,14 +191,18 @@ export function ObligationCard({
         )}
 
         <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-          <span className="flex items-center gap-1.5 text-xs text-muted">
-            <UserRound className="size-3.5" />
-            {obligation.assigneeUserId === userId
-              ? t('obligations.assignedToYou')
-              : (memberName(obligation.assigneeUserId) ?? t('obligations.ownerByDefault'))}
+          <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted">
+            <UserRound className="size-3.5 shrink-0" />
+            <span className="truncate">
+              {assigneeNames.length > 0 ? assigneeNames.join(', ') : t('obligations.ownerByDefault')}
+            </span>
           </span>
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            {canAssign && open && <AssigneePicker obligation={obligation} departmentOnly={!canManage} />}
+            {mayAssign && open && (
+              <Button variant="ghost" size="sm" onClick={() => setAssigning(true)}>
+                <Users /> {t('obligations.assignees')}
+              </Button>
+            )}
             {canManage && (
               <Button
                 variant="ghost"
@@ -229,6 +259,13 @@ export function ObligationCard({
       </CardContent>
       {closing !== null && (
         <ObligationStatusDialog obligation={obligation} status={closing} onClose={() => setClosing(null)} />
+      )}
+      {assigning && (
+        <AssigneesDialog
+          obligation={obligation}
+          departmentId={canManage ? undefined : myDepartment}
+          onClose={() => setAssigning(false)}
+        />
       )}
       {editing && (
         <ObligationFormDialog

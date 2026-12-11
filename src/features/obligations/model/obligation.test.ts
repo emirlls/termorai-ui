@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ObligationStatus } from '@/shared/domain/enums';
-import { monthGrid, urgencyOf } from './obligation';
+import { joinOffset, monthGrid, splitOffset, urgencyOf } from './obligation';
 
 describe('obligation urgency', () => {
   it('marks open obligations by how close the due date is', () => {
@@ -26,5 +26,14 @@ describe('month grid', () => {
     expect(march.from).toBe('2027-03-01');
     expect(march.to).toBe('2027-04-04');
     expect(march.days.length % 7).toBe(0);
+  });
+});
+
+describe('offsets', () => {
+  it('splits a signed offset into an amount and a direction and joins it back', () => {
+    expect(splitOffset(-10)).toEqual({ amount: 10, direction: 'before' });
+    expect(splitOffset(0)).toEqual({ amount: 0, direction: 'after' });
+    expect(joinOffset(10, 'before')).toBe(-10);
+    expect(joinOffset(3, 'after')).toBe(3);
   });
 });

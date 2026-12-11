@@ -4,6 +4,7 @@ import type { ObligationStatus } from '@/shared/domain/enums';
 import type {
   Obligation,
   ObligationCreateInput,
+  ObligationEvidence,
   ObligationListInput,
   ObligationReport,
   ObligationUpdateInput,
@@ -21,7 +22,16 @@ export const obligationApi = {
     api.put<Obligation>(`${TERMORAI}/obligations/${id}`, input, { tenantId }),
   updateStatus: (tenantId: string, id: string, status: ObligationStatus, note: string | null) =>
     api.put<Obligation>(`${TERMORAI}/obligations/${id}/status`, { status, note }, { tenantId }),
-  assign: (tenantId: string, id: string, assigneeUserId: string | null) =>
-    api.put<Obligation>(`${TERMORAI}/obligations/${id}/assignee`, { assigneeUserId }, { tenantId }),
+  assign: (tenantId: string, id: string, assigneeUserIds: string[]) =>
+    api.put<Obligation>(`${TERMORAI}/obligations/${id}/assignee`, { assigneeUserIds }, { tenantId }),
   remove: (tenantId: string, id: string) => api.delete<void>(`${TERMORAI}/obligations/${id}`, { tenantId }),
+  addEvidence: (tenantId: string, id: string, file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return api.upload<ObligationEvidence>(`${TERMORAI}/obligations/${id}/evidence`, form, { tenantId });
+  },
+  downloadEvidence: (tenantId: string, id: string, evidenceId: string) =>
+    api.download(`${TERMORAI}/obligations/${id}/evidence/${evidenceId}/file`, { tenantId }),
+  removeEvidence: (tenantId: string, id: string, evidenceId: string) =>
+    api.delete<void>(`${TERMORAI}/obligations/${id}/evidence/${evidenceId}`, { tenantId }),
 };

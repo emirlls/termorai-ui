@@ -1,4 +1,12 @@
-import { CalendarCheck, CalendarClock, ClipboardCheck, FileText, ShieldAlert, UserCheck } from 'lucide-react';
+import {
+  CalendarCheck,
+  CalendarClock,
+  ClipboardCheck,
+  FileText,
+  ShieldAlert,
+  Sparkles,
+  UserCheck,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { useWorkspacePermissions } from '@/features/auth/queries';
@@ -87,11 +95,21 @@ export function WorkspaceDashboard() {
                 title={t('dashboard.obligations')}
                 description={t('dashboard.obligationsText')}
                 actions={
-                  data.overdueObligations > 0 && (
-                    <Badge tone="danger">
-                      {t('dashboard.overdueObligations', { count: data.overdueObligations })}
-                    </Badge>
-                  )
+                  <div className="flex flex-wrap items-center gap-2">
+                    {data.pendingObligationSuggestions > 0 && (
+                      <Link to={paths.suggestions}>
+                        <Badge tone="primary">
+                          <Sparkles />{' '}
+                          {t('dashboard.pendingSuggestions', { count: data.pendingObligationSuggestions })}
+                        </Badge>
+                      </Link>
+                    )}
+                    {data.overdueObligations > 0 && (
+                      <Badge tone="danger">
+                        {t('dashboard.overdueObligations', { count: data.overdueObligations })}
+                      </Badge>
+                    )}
+                  </div>
                 }
               />
               <CardContent>

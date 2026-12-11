@@ -2,8 +2,15 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { useTranslation } from 'react-i18next';
 import { useTenantId } from '@/features/workspaces/queries';
 import type { ObligationStatus } from '@/shared/domain/enums';
-import { obligationApi } from './api';
-import type { ObligationCreateInput, ObligationListInput, ObligationUpdateInput } from './types';
+import { obligationApi, proposalApi } from './api';
+import type {
+  ObligationCreateInput,
+  ObligationListInput,
+  ObligationProposalApproveInput,
+  ObligationProposalListInput,
+  ObligationProposalUpdateInput,
+  ObligationUpdateInput,
+} from './types';
 
 export const obligationKeys = {
   all: (tenantId: string) => ['obligations', tenantId] as const,
@@ -11,6 +18,28 @@ export const obligationKeys = {
   report: (tenantId: string) => ['obligations', tenantId, 'report'] as const,
   document: (tenantId: string, documentId: string) =>
     ['obligations', tenantId, 'document', documentId] as const,
+  proposals: (tenantId: string, input: ObligationProposalListInput) =>
+    ['obligations', tenantId, 'proposals', input] as const,
+  documentProposals: (tenantId: string, documentId: string) =>
+    ['obligations', tenantId, 'proposals', 'document', documentId] as const,
+};
+
+export const useProposals = (input: ObligationProposalListInput) => {
+  const tenantId = useTenantId();
+  return useQuery({
+    queryKey: obligationKeys.proposals(tenantId, input),
+    queryFn: () => proposalApi.list(tenantId, input),
+    placeholderData: keepPreviousData,
+  });
+};
+
+export const useDocumentProposals = (documentId: string, enabled = true) => {
+  const tenantId = useTenantId();
+  return useQuery({
+    queryKey: obligationKeys.documentProposals(tenantId, documentId),
+    queryFn: () => proposalApi.byDocument(tenantId, documentId),
+    enabled,
+  });
 };
 
 export const useObligations = (input: ObligationListInput) => {
@@ -112,5 +141,35 @@ export const useDeleteObligation = () => {
   return useObligationMutation(
     (tenantId, id: string) => obligationApi.remove(tenantId, id),
     t('obligations.deleted'),
+  );
+};
+
+export const useUpdateProposal = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; input: ObligationProposalUpdateInput }) =>
+      proposalApi.update(tenantId, input.id, input.input),
+    t('suggestions.saved'),
+  );
+};
+
+export const useDecideProposal = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; decision: 'flag' | 'reject'; note: string | null }) =>
+      input.decision === 'flag'
+        ? proposalApi.flag(tenantId, input.id, input.note)
+        : proposalApi.reject(tenantId, input.id, input.note),
+    t('suggestions.decided'),
+  );
+};
+
+/** Approval creates the obligation: obligation lists and the dashboard change with it. */
+export const useApproveProposal = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; input: ObligationProposalApproveInput }) =>
+      proposalApi.approve(tenantId, input.id, input.input),
+    t('suggestions.approved'),
   );
 };

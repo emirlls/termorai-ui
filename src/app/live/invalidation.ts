@@ -29,6 +29,7 @@ const workKeys: Record<LiveEventKind, QueryKey[]> = {
   [LiveEventKind.AssistantAnswer]: [['conversations']],
   [LiveEventKind.ObligationDue]: [['obligations'], ['dashboard']],
   [LiveEventKind.ObligationOverdue]: [['obligations'], ['dashboard']],
+  [LiveEventKind.ObligationSuggestions]: [['obligations'], ['dashboard']],
 };
 
 /** The queries an event changes: the screens of its work, and the notifications. */

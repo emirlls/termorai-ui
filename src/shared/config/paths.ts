@@ -23,6 +23,7 @@ export const paths = {
   conversation: (id: string) => `/assistant/${id}`,
   findings: '/findings',
   obligations: '/obligations',
+  suggestions: '/obligations/suggestions',
   reviews: '/reviews',
   review: (id: string) => `/reviews/${id}`,
   rules: '/rules',

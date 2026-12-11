@@ -18,10 +18,13 @@ import { useMemberNames, useWorkspaceMembers } from '@/features/workspaces/queri
 import { paths } from '@/shared/config/paths';
 import {
   ObligationAnchor,
+  ObligationCategory,
   ObligationOffsetUnit,
+  ObligationPriority,
   ObligationRecurrence,
   ObligationSource,
   ObligationStatus,
+  ResponsibleParty,
 } from '@/shared/domain/enums';
 import { DocumentPermissions, ObligationPermissions } from '@/shared/domain/permissions';
 import { formatCalendarDate, formatDate } from '@/shared/lib/datetime';
@@ -37,6 +40,7 @@ import { useObligationName } from '../useObligationName';
 import { AssigneesDialog } from './AssigneesDialog';
 import { EvidenceList } from './EvidenceList';
 import { ObligationFormDialog } from './ObligationFormDialog';
+import { SourceQuote } from './SourceQuote';
 import { ObligationStatusDialog } from './ObligationStatusDialog';
 
 /** "10 business days before the end date", or nothing for a fixed date. */
@@ -112,7 +116,17 @@ export function ObligationCard({
           <Badge tone={urgencyTone(urgency)}>
             <CalendarClock /> <DueText obligation={obligation} />
           </Badge>
-          <Badge tone="outline">{derived ? t('obligations.derived') : t('obligations.manual')}</Badge>
+          <Badge tone="outline">
+            {t(`obligations.sourceOf.${enumName(ObligationSource, obligation.source)}`)}
+          </Badge>
+          {obligation.category !== ObligationCategory.Other && (
+            <Badge tone="info">
+              {t(`enums.ObligationCategory.${enumName(ObligationCategory, obligation.category)}`)}
+            </Badge>
+          )}
+          {obligation.priority === ObligationPriority.High && (
+            <Badge tone="danger">{t('enums.ObligationPriority.High')}</Badge>
+          )}
           {obligation.recurrence !== ObligationRecurrence.None && (
             <Badge tone="outline">
               <Repeat />{' '}
@@ -133,6 +147,23 @@ export function ObligationCard({
         </div>
 
         <p className="font-medium">{name(obligation)}</p>
+
+        {obligation.responsibleParty !== ResponsibleParty.Unknown && (
+          <p className="text-xs text-muted">
+            {t('obligations.responsibleParty')}:{' '}
+            {t(`enums.ResponsibleParty.${enumName(ResponsibleParty, obligation.responsibleParty)}`)}
+          </p>
+        )}
+
+        {obligation.sourceExcerpt && (
+          <SourceQuote
+            documentId={obligation.documentId}
+            text={obligation.sourceExcerpt}
+            clauseNumber={obligation.sourceClauseNumber}
+            pageNumber={obligation.sourcePageNumber}
+            canOpen={canReadDocument}
+          />
+        )}
 
         {(schedule || moved) && (
           <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted">

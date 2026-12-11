@@ -157,6 +157,13 @@ export const router = createBrowserRouter([
                     ),
                   },
                   {
+                    path: '/obligations/suggestions',
+                    element: guarded(
+                      ObligationPermissions.Review,
+                      () => import('@/features/obligations/pages/SuggestionsPage'),
+                    ),
+                  },
+                  {
                     path: '/findings',
                     element: guarded(
                       RiskPermissions.Default,

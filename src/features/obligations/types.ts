@@ -1,8 +1,14 @@
 import type {
   BusinessDayRule,
+  ExtractionQuality,
   ObligationAnchor,
+  ObligationCategory,
   ObligationKind,
   ObligationOffsetUnit,
+  ObligationPriority,
+  ObligationProposalStatus,
+  ProposalAmbiguity,
+  ResponsibleParty,
   ObligationRecurrence,
   ObligationSource,
   ObligationStatus,
@@ -46,6 +52,88 @@ export interface Obligation {
   /** The department of the contract. */
   departmentId: string | null;
   evidence: ObligationEvidence[];
+  category: ObligationCategory;
+  priority: ObligationPriority;
+  responsibleParty: ResponsibleParty;
+  /** The AI suggestion it was approved from, with the contract's sentence and where it is. */
+  proposalId: string | null;
+  sourceExcerpt: string | null;
+  sourceClauseNumber: string | null;
+  sourcePageNumber: number | null;
+}
+
+/** What it is about, how much it matters and which side must act. */
+export interface ObligationClassification {
+  category: ObligationCategory;
+  priority: ObligationPriority;
+  responsibleParty: ResponsibleParty;
+}
+
+/**
+ * An obligation the AI read from a clause; only a person's approval tracks it. The date rule is `fixedDate`, or the
+ * signed `offsetValue` from the contract date `anchor` or from `referenceEvent`, whose date is unknown until it
+ * happens.
+ */
+export interface ObligationProposal extends ObligationClassification {
+  id: string;
+  documentId: string;
+  documentTitle: string | null;
+  documentVersionId: string;
+  isCurrentVersion: boolean;
+  title: string;
+  description: string | null;
+  obligatedParty: string | null;
+  evidence: string;
+  heading: string | null;
+  clauseNumber: string | null;
+  pageNumber: number | null;
+  chunkId: string | null;
+  quality: ExtractionQuality;
+  recurrence: ObligationRecurrence;
+  anchor: ObligationAnchor | null;
+  offsetValue: number | null;
+  offsetUnit: ObligationOffsetUnit | null;
+  fixedDate: string | null;
+  referenceEvent: string | null;
+  ruleText: string | null;
+  ambiguities: ProposalAmbiguity[];
+  status: ObligationProposalStatus;
+  reviewedByUserId: string | null;
+  reviewedAt: string | null;
+  reviewNote: string | null;
+  isCarriedOver: boolean;
+  obligationId: string | null;
+  model: string;
+  creationTime: string;
+}
+
+export interface ObligationProposalListInput {
+  /** Without a status: the suggestions that wait for a decision. */
+  status?: ObligationProposalStatus;
+  documentId?: string;
+  skipCount: number;
+  maxResultCount: number;
+}
+
+export interface ObligationProposalUpdateInput extends ObligationClassification {
+  title: string;
+  description: string | null;
+  recurrence: ObligationRecurrence;
+}
+
+/** `eventDate` is the date of the event a deadline is counted from (then `anchor` is a fixed date). */
+export interface ObligationProposalApproveInput extends ObligationClassification {
+  title: string;
+  description: string | null;
+  anchor: ObligationAnchor;
+  dueDate: string | null;
+  eventDate: string | null;
+  offsetValue: number;
+  offsetUnit: ObligationOffsetUnit;
+  businessDayRule: BusinessDayRule;
+  recurrence: ObligationRecurrence;
+  reminderDaysBefore: number;
+  assigneeUserIds: string[];
 }
 
 export interface ObligationEvidence {
@@ -79,7 +167,7 @@ export interface ObligationScheduleInput {
   businessDayRule: BusinessDayRule;
 }
 
-export interface ObligationCreateInput extends ObligationScheduleInput {
+export interface ObligationCreateInput extends ObligationScheduleInput, ObligationClassification {
   documentId: string;
   title: string;
   description: string | null;
@@ -99,6 +187,9 @@ export interface ObligationUpdateInput {
   dueDate: string | null;
   offsetValue: number | null;
   offsetUnit: ObligationOffsetUnit | null;
+  category: ObligationCategory;
+  priority: ObligationPriority;
+  responsibleParty: ResponsibleParty;
 }
 
 export interface ObligationReportRow {

@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next';
 import {
   BusinessDayRule,
   ObligationAnchor,
+  ObligationCategory,
   ObligationOffsetUnit,
+  ObligationPriority,
   ObligationRecurrence,
   ObligationSource,
+  ResponsibleParty,
 } from '@/shared/domain/enums';
 import { enumName, enumValues } from '@/shared/lib/enums';
 import { Button } from '@/shared/ui/Button';
@@ -22,11 +25,12 @@ import {
   toDateOnly,
 } from '../model/obligation';
 import { useCreateObligation, useUpdateObligation } from '../queries';
-import type { Obligation } from '../types';
+import type { Obligation, ObligationClassification } from '../types';
 import { useObligationName } from '../useObligationName';
 import { AssigneeChecklist } from './AssigneeChecklist';
+import { ClassificationFields } from './ClassificationFields';
 
-function BusinessDayRuleSelect({
+export function BusinessDayRuleSelect({
   value,
   onChange,
 }: {
@@ -82,6 +86,11 @@ export function ObligationFormDialog({
   );
   const [reminderDays, setReminderDays] = useState(obligation?.reminderDaysBefore ?? REMINDER_DAYS.default);
   const [assignees, setAssignees] = useState<string[]>([]);
+  const [classification, setClassification] = useState<ObligationClassification>({
+    category: obligation?.category ?? ObligationCategory.Other,
+    priority: obligation?.priority ?? ObligationPriority.Medium,
+    responsibleParty: obligation?.responsibleParty ?? ResponsibleParty.Unknown,
+  });
   const relative = anchor !== ObligationAnchor.FixedDate;
   const pending = create.isPending || update.isPending;
   const validSchedule = relative
@@ -115,6 +124,7 @@ export function ObligationFormDialog({
                 recurrence: null,
                 reminderDaysBefore: reminderDays,
                 businessDayRule: rule,
+                ...classification,
                 anchor: null,
                 dueDate: null,
                 offsetValue: null,
@@ -122,6 +132,7 @@ export function ObligationFormDialog({
               }
             : {
                 ...schedule,
+                ...classification,
                 title: title.trim(),
                 description: desc,
                 recurrence: effectiveRecurrence,
@@ -134,6 +145,7 @@ export function ObligationFormDialog({
       create.mutate(
         {
           ...schedule,
+          ...classification,
           documentId,
           title: title.trim(),
           description: desc,
@@ -246,6 +258,7 @@ export function ObligationFormDialog({
               )}
             </>
           )}
+          <ClassificationFields value={classification} onChange={setClassification} />
           <div className="grid gap-4 sm:grid-cols-2">
             <BusinessDayRuleSelect value={rule} onChange={setRule} />
             <Field label={t('obligations.reminderDays')} hint={t('obligations.reminderDaysHint')}>

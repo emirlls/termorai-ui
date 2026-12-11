@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   SlidersHorizontal,
   Users,
+  Sparkles,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -93,6 +94,7 @@ export function useNavigation(): NavSection[] {
             label: t('nav.obligations'),
             icon: <CalendarCheck />,
             visible: workspace.has(ObligationPermissions.Default),
+            end: true,
           },
           {
             to: paths.search,
@@ -119,6 +121,12 @@ export function useNavigation(): NavSection[] {
             icon: <ShieldAlert />,
             visible: workspace.has(RiskPermissions.Default),
             mobile: true,
+          },
+          {
+            to: paths.suggestions,
+            label: t('nav.suggestions'),
+            icon: <Sparkles />,
+            visible: workspace.has(ObligationPermissions.Review),
           },
           {
             to: paths.reviews,

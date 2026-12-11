@@ -25,4 +25,6 @@ export interface Dashboard {
   overdueObligations: number;
   /** Open obligations due in the next 30 days, soonest first. */
   upcomingObligations: Obligation[];
+  /** AI-suggested obligations waiting for a decision; 0 for users who do not review them. */
+  pendingObligationSuggestions: number;
 }

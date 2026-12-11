@@ -6,6 +6,10 @@ import type {
   ObligationCreateInput,
   ObligationEvidence,
   ObligationListInput,
+  ObligationProposal,
+  ObligationProposalApproveInput,
+  ObligationProposalListInput,
+  ObligationProposalUpdateInput,
   ObligationReport,
   ObligationUpdateInput,
 } from './types';
@@ -34,4 +38,19 @@ export const obligationApi = {
     api.download(`${TERMORAI}/obligations/${id}/evidence/${evidenceId}/file`, { tenantId }),
   removeEvidence: (tenantId: string, id: string, evidenceId: string) =>
     api.delete<void>(`${TERMORAI}/obligations/${id}/evidence/${evidenceId}`, { tenantId }),
+};
+
+export const proposalApi = {
+  list: (tenantId: string, params: ObligationProposalListInput) =>
+    api.get<PagedResult<ObligationProposal>>(`${TERMORAI}/obligation-proposals`, { tenantId, params }),
+  byDocument: (tenantId: string, documentId: string) =>
+    api.get<ObligationProposal[]>(`${TERMORAI}/documents/${documentId}/obligation-proposals`, { tenantId }),
+  update: (tenantId: string, id: string, input: ObligationProposalUpdateInput) =>
+    api.put<ObligationProposal>(`${TERMORAI}/obligation-proposals/${id}`, input, { tenantId }),
+  flag: (tenantId: string, id: string, note: string | null) =>
+    api.post<ObligationProposal>(`${TERMORAI}/obligation-proposals/${id}/flag`, { note }, { tenantId }),
+  reject: (tenantId: string, id: string, note: string | null) =>
+    api.post<ObligationProposal>(`${TERMORAI}/obligation-proposals/${id}/reject`, { note }, { tenantId }),
+  approve: (tenantId: string, id: string, input: ObligationProposalApproveInput) =>
+    api.post<Obligation>(`${TERMORAI}/obligation-proposals/${id}/approve`, input, { tenantId }),
 };

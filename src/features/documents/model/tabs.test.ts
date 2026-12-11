@@ -6,10 +6,21 @@ describe('document tabs', () => {
     expect(visibleDocumentTabs({ indexOnly: false, canReview: true })).toEqual([
       'overview',
       'fields',
+      'obligations',
       'risks',
       'viewer',
       'compare',
       'reviews',
+    ]);
+  });
+
+  it('leaves out obligations without their permission', () => {
+    expect(visibleDocumentTabs({ indexOnly: false, canReview: false, canSeeObligations: false })).toEqual([
+      'overview',
+      'fields',
+      'risks',
+      'viewer',
+      'compare',
     ]);
   });
 

@@ -5,11 +5,17 @@ import { Can } from '@/features/auth/components/Can';
 import { useCollectionNames } from '@/features/collections/queries';
 import { ComparisonPanel } from '@/features/comparison/components/ComparisonPanel';
 import { FieldsPanel } from '@/features/extraction/components/FieldsPanel';
+import { DocumentObligations } from '@/features/obligations/components/DocumentObligations';
 import { DocumentReviews } from '@/features/reviews/components/DocumentReviews';
 import { DocumentFindings } from '@/features/risks/components/DocumentFindings';
 import { paths } from '@/shared/config/paths';
 import { DocumentStatus } from '@/shared/domain/enums';
-import { AssistantPermissions, DocumentPermissions, ReviewPermissions } from '@/shared/domain/permissions';
+import {
+  AssistantPermissions,
+  DocumentPermissions,
+  ObligationPermissions,
+  ReviewPermissions,
+} from '@/shared/domain/permissions';
 import { useWorkspacePermissions } from '@/features/auth/queries';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime } from '@/shared/lib/datetime';
@@ -89,6 +95,7 @@ export default function DocumentDetailPage() {
   const visibleTabs = visibleDocumentTabs({
     indexOnly: detail.data.currentProcessing?.indexOnly ?? false,
     canReview: permissions.has(ReviewPermissions.Default),
+    canSeeObligations: permissions.has(ObligationPermissions.Default),
   });
   const tab = resolveDocumentTab(params.get('tab'), visibleTabs);
 
@@ -140,6 +147,13 @@ export default function DocumentDetailPage() {
 
       {tab === 'overview' && <Overview detail={detail.data} />}
       {tab === 'fields' && <FieldsPanel documentId={document.id} />}
+      {tab === 'obligations' && (
+        <DocumentObligations
+          documentId={document.id}
+          departmentId={document.departmentId}
+          archived={archived}
+        />
+      )}
       {tab === 'risks' && <DocumentFindings documentId={document.id} />}
       {tab === 'viewer' && (
         <DocumentViewer

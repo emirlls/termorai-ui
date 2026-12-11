@@ -39,6 +39,13 @@ export const RiskPermissions = {
   ManageRules: name('Risks', 'ManageRules'),
 } as const;
 
+export const ObligationPermissions = {
+  Default: name('Obligations', 'Default'),
+  Complete: name('Obligations', 'Complete'),
+  Assign: name('Obligations', 'Assign'),
+  Manage: name('Obligations', 'Manage'),
+} as const;
+
 export const AssistantPermissions = {
   Default: name('Assistant', 'Default'),
 } as const;
@@ -71,6 +78,7 @@ export type PermissionName =
   | ValuesOf<typeof DocumentPermissions>
   | ValuesOf<typeof ExtractionPermissions>
   | ValuesOf<typeof RiskPermissions>
+  | ValuesOf<typeof ObligationPermissions>
   | ValuesOf<typeof AssistantPermissions>
   | ValuesOf<typeof ReviewPermissions>
   | ValuesOf<typeof AuditPermissions>

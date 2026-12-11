@@ -1,3 +1,5 @@
+import type { Obligation } from '@/features/obligations/types';
+
 export interface UpcomingContract {
   documentId: string;
   title: string;
@@ -19,4 +21,8 @@ export interface Dashboard {
   openFindingsBySeverity: Partial<Record<string, number>>;
   upcomingExpirations: UpcomingContract[];
   myOpenReviewTasks: number;
+  /** Open obligations past their due date. */
+  overdueObligations: number;
+  /** Open obligations due in the next 30 days, soonest first. */
+  upcomingObligations: Obligation[];
 }

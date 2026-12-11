@@ -21,6 +21,10 @@ const formatWith = (value: string | Date | null | undefined, pattern: string) =>
   return date ? format(date, pattern, { locale: currentLocale() }) : '';
 };
 
+/** A local date in the UI language with a date-fns pattern, e.g. a month title of a calendar. */
+export const formatWithLocale = (date: Date, pattern: string) =>
+  format(date, pattern, { locale: currentLocale() });
+
 export const formatDateTime = (value: string | Date | null | undefined) =>
   formatWith(value, 'd MMM yyyy, HH:mm');
 export const formatDate = (value: string | Date | null | undefined) => formatWith(value, 'd MMM yyyy');

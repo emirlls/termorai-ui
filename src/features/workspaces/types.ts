@@ -18,6 +18,7 @@ export interface WorkspaceMember {
   role: WorkspaceRole;
   joinedAt: string;
   isActive: boolean;
+  departmentId: string | null;
 }
 
 export interface WorkspaceInvitation {

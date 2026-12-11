@@ -5,6 +5,9 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { useCurrentUser, useWorkspacePermissions } from '@/features/auth/queries';
+import { DepartmentSelect } from '@/features/departments/components/DepartmentSelect';
+import { DepartmentsCard } from '@/features/departments/components/DepartmentsCard';
+import { useDepartmentName, useSetMemberDepartment } from '@/features/departments/queries';
 import { WorkspaceRole } from '@/shared/domain/enums';
 import { WorkspacePermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
@@ -53,6 +56,9 @@ function MemberRow({
   const confirm = useConfirm();
   const changeRole = useChangeMemberRole();
   const deactivate = useDeactivateMember();
+  const setDepartment = useSetMemberDepartment();
+  const departmentName = useDepartmentName();
+  const department = departmentName(member.departmentId);
   const name = member.fullName || member.userName || member.email || t('common.untitled');
 
   return (
@@ -64,11 +70,17 @@ function MemberRow({
         </p>
         <p className="truncate text-xs text-muted">
           {member.email} · {t('members.joinedAt', { date: formatDate(member.joinedAt) })}
+          {!canManage && department && <> · {department}</>}
         </p>
       </div>
       {!member.isActive && <Badge>{t('members.inactive')}</Badge>}
       {canManage && member.isActive ? (
         <>
+          <DepartmentSelect
+            value={member.departmentId}
+            disabled={setDepartment.isPending}
+            onChange={(departmentId) => setDepartment.mutate({ membershipId: member.id, departmentId })}
+          />
           <Select
             aria-label={t('members.role')}
             className="w-auto"
@@ -290,6 +302,8 @@ export default function MembersPage() {
       <PageHeader icon={<Users />} title={t('members.title')} description={t('members.subtitle')} />
 
       {permissions.has(WorkspacePermissions.Invite) && <InvitationsCard />}
+
+      <DepartmentsCard canManage={canManage} />
 
       <div className="space-y-3">
         <Checkbox

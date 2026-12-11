@@ -12,6 +12,8 @@ export const notificationTarget = ({ kind, subjectId, tenantId }: NotificationSu
   const pathOf: Record<LiveEventKind, string> = {
     [LiveEventKind.DocumentProcessing]: paths.document(subjectId),
     [LiveEventKind.AssistantAnswer]: paths.conversation(subjectId),
+    [LiveEventKind.ObligationDue]: paths.document(subjectId, 'obligations'),
+    [LiveEventKind.ObligationOverdue]: paths.document(subjectId, 'obligations'),
   };
   return { path: pathOf[kind], tenantId };
 };

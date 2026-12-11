@@ -30,6 +30,7 @@ const workKeys: Record<LiveEventKind, QueryKey[]> = {
   [LiveEventKind.ObligationDue]: [['obligations'], ['dashboard']],
   [LiveEventKind.ObligationOverdue]: [['obligations'], ['dashboard']],
   [LiveEventKind.ObligationSuggestions]: [['obligations'], ['dashboard']],
+  [LiveEventKind.ObligationChanges]: [['obligations'], ['dashboard']],
 };
 
 /** The queries an event changes: the screens of its work, and the notifications. */

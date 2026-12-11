@@ -15,6 +15,7 @@ export const notificationTarget = ({ kind, subjectId, tenantId }: NotificationSu
     [LiveEventKind.ObligationDue]: paths.document(subjectId, 'obligations'),
     [LiveEventKind.ObligationOverdue]: paths.document(subjectId, 'obligations'),
     [LiveEventKind.ObligationSuggestions]: paths.document(subjectId, 'obligations'),
+    [LiveEventKind.ObligationChanges]: paths.document(subjectId, 'obligations'),
   };
   return { path: pathOf[kind], tenantId };
 };

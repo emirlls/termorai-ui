@@ -24,6 +24,8 @@ export const paths = {
   findings: '/findings',
   obligations: '/obligations',
   suggestions: '/obligations/suggestions',
+  /** Obligations whose contract fields changed and wait for a decision. */
+  obligationChanges: '/obligations?filter=changes',
   reviews: '/reviews',
   review: (id: string) => `/reviews/${id}`,
   rules: '/rules',

@@ -168,6 +168,10 @@ export const tr = {
       done: '“{{subject}}”: yapay zekâ yükümlülük önerdi; incelemenizi bekliyor.',
       failed: '“{{subject}}”: yapay zekâ yükümlülük önerdi; incelemenizi bekliyor.',
     },
+    ObligationChanges: {
+      done: '“{{subject}}”: sözleşme alanları değişti; yükümlülük güncellemesi onayınızı bekliyor.',
+      failed: '“{{subject}}”: sözleşme alanları değişti; yükümlülük güncellemesi onayınızı bekliyor.',
+    },
   },
   pages: {
     goHome: 'Ana sayfaya dön',
@@ -288,6 +292,7 @@ export const tr = {
     obligationsText: 'Önümüzdeki 30 gün içinde yapılması gereken işler.',
     overdueObligations: '{{count}} gecikmiş',
     pendingSuggestions: '{{count}} AI önerisi bekliyor',
+    pendingChanges: '{{count}} değişiklik onay bekliyor',
     noObligations: 'Önümüzdeki 30 günde açık yükümlülük yok.',
     allObligations: 'Tüm yükümlülükler',
   },
@@ -517,7 +522,7 @@ export const tr = {
     emptyText: 'Filtrelere uyan yükümlülük bulunmadı.',
     forDocument: 'Bu sözleşmenin yükümlülükleri',
     forDocumentText:
-      'Bitiş ve bildirim tarihleri sözleşme alanlarından kurallarla hesaplanır; alan düzeltilince tarih de güncellenir. Raporlama gibi diğer işleri elle ekleyebilirsiniz.',
+      'Bitiş ve bildirim tarihleri sözleşme alanlarından kurallarla hesaplanır; alan düzeltilince yeni tarih onayınıza sunulur. Raporlama gibi diğer işleri elle ekleyebilirsiniz.',
     noneForDocument: 'Henüz yükümlülük yok',
     noneForDocumentText:
       'Bitiş tarihi okunamadıysa tarih hesaplanamaz; alanları kontrol edin ya da yükümlülüğü elle ekleyin.',
@@ -527,6 +532,22 @@ export const tr = {
     category: 'Kategori',
     priority: 'Öncelik',
     responsibleParty: 'Yükümlü taraf',
+    change: {
+      title: 'Sözleşme alanları değişti',
+      reschedule:
+        'Yeni alanlara göre tarih {{from}} yerine {{to}} olmalı. Onaylayana kadar mevcut tarih geçerli.',
+      removal: 'Yeni alanlar bu tarihi artık vermiyor. Onaylarsanız yükümlülük kaldırılır.',
+      businessDays: 'Hafta sonu ve tatil kuralı yeni tarihe de uygulanır.',
+      detected: '{{date}} tarihinde fark edildi.',
+      askManager: 'Yükümlülükleri yöneten biri karar verecek.',
+      accept: 'Tarihi güncelle',
+      remove: 'Yükümlülüğü kaldır',
+      keep: 'Mevcut tarihi koru',
+      removeTitle: 'Yükümlülük kaldırılsın mı?',
+      removeText: '“{{name}}” ve kanıt dosyaları kaldırılacak. Bu işlem geri alınamaz.',
+      decided: 'Karar kaydedildi.',
+      only: 'Onay bekleyen değişiklikler',
+    },
     verified: 'Doğrulanmış alanlardan',
     unverified: 'Doğrulanmamış alanlardan',
     from: 'Kaynak:',
@@ -584,7 +605,7 @@ export const tr = {
     assigneeCount: '{{count}} kişi seçildi (en çok {{max}}).',
     dateFrom: 'Tarih neye göre?',
     relativeHint:
-      'Tarih sözleşmedeki alandan hesaplanır; alan düzeltilince yükümlülük de kayar. Göreli tarih tekrarlanmaz.',
+      'Tarih sözleşmedeki alandan hesaplanır; alan düzeltilince yeni tarih onayınıza sunulur. Göreli tarih tekrarlanmaz.',
     offsetAmount: 'Süre',
     offsetUnit: 'Birim',
     offsetDirection: 'Yön',
@@ -1185,6 +1206,8 @@ export const tr = {
       ObligationProposalRejected: 'AI önerisi reddedildi',
       ObligationProposalFlagged: 'AI önerisi incelemeye işaretlendi',
       ObligationProposalEdited: 'AI önerisi düzenlendi',
+      ObligationChangeAccepted: 'Yükümlülük değişikliği onaylandı',
+      ObligationChangeDeclined: 'Yükümlülük değişikliği reddedildi',
     },
   },
 };

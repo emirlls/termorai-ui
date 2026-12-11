@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWorkspaceMembers } from '@/features/workspaces/queries';
-import { ObligationRecurrence, ObligationSource } from '@/shared/domain/enums';
+import {
+  BusinessDayRule,
+  ObligationAnchor,
+  ObligationOffsetUnit,
+  ObligationRecurrence,
+  ObligationSource,
+} from '@/shared/domain/enums';
 import { enumName, enumValues } from '@/shared/lib/enums';
 import { Button } from '@/shared/ui/Button';
 import { Dialog, DialogContent } from '@/shared/ui/Dialog';
@@ -9,16 +14,43 @@ import { Field, Input, Select, Textarea } from '@/shared/ui/Form';
 import {
   OBLIGATION_DESCRIPTION_MAX,
   OBLIGATION_TITLE_MAX,
+  OFFSET_MAX,
+  type OffsetDirection,
   REMINDER_DAYS,
+  joinOffset,
+  splitOffset,
   toDateOnly,
 } from '../model/obligation';
 import { useCreateObligation, useUpdateObligation } from '../queries';
 import type { Obligation } from '../types';
 import { useObligationName } from '../useObligationName';
+import { AssigneeChecklist } from './AssigneeChecklist';
+
+function BusinessDayRuleSelect({
+  value,
+  onChange,
+}: {
+  value: BusinessDayRule;
+  onChange: (rule: BusinessDayRule) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Field label={t('obligations.businessDayRule')} hint={t('obligations.businessDayRuleHint')}>
+      <Select value={value} onChange={(e) => onChange(Number(e.target.value) as BusinessDayRule)}>
+        {enumValues(BusinessDayRule).map((rule) => (
+          <option key={rule} value={rule}>
+            {t(`enums.BusinessDayRule.${enumName(BusinessDayRule, rule)}`)}
+          </option>
+        ))}
+      </Select>
+    </Field>
+  );
+}
 
 /**
- * Adds a manual obligation to a document, or edits one. A derived obligation follows the contract fields, so only its
- * description and reminder can be changed here; its date changes when the field is corrected.
+ * Adds a manual obligation to a document, or edits one. Its date is fixed or counted from a contract date ("10
+ * business days before the end date"); either may be kept off weekends and holidays. A derived obligation follows
+ * the contract fields, so only its description, reminder and business-day rule can be changed here.
  */
 export function ObligationFormDialog({
   documentId,
@@ -31,27 +63,47 @@ export function ObligationFormDialog({
 }) {
   const { t } = useTranslation();
   const name = useObligationName();
-  const members = useWorkspaceMembers();
   const create = useCreateObligation();
   const update = useUpdateObligation();
   const derived = obligation?.source === ObligationSource.Derived;
+  const initialOffset = splitOffset(obligation?.offsetValue ?? -10);
   const [title, setTitle] = useState(obligation?.title ?? '');
   const [description, setDescription] = useState(obligation?.description ?? '');
-  const [dueDate, setDueDate] = useState(obligation?.dueDate.slice(0, 10) ?? toDateOnly(new Date()));
+  const [anchor, setAnchor] = useState<ObligationAnchor>(obligation?.anchor ?? ObligationAnchor.FixedDate);
+  const [dueDate, setDueDate] = useState(obligation?.scheduledDate.slice(0, 10) ?? toDateOnly(new Date()));
+  const [amount, setAmount] = useState(initialOffset.amount);
+  const [direction, setDirection] = useState<OffsetDirection>(initialOffset.direction);
+  const [unit, setUnit] = useState<ObligationOffsetUnit>(
+    obligation?.offsetUnit ?? ObligationOffsetUnit.BusinessDays,
+  );
+  const [rule, setRule] = useState<BusinessDayRule>(obligation?.businessDayRule ?? BusinessDayRule.None);
   const [recurrence, setRecurrence] = useState<ObligationRecurrence>(
     obligation?.recurrence ?? ObligationRecurrence.None,
   );
   const [reminderDays, setReminderDays] = useState(obligation?.reminderDaysBefore ?? REMINDER_DAYS.default);
-  const [assignee, setAssignee] = useState('');
+  const [assignees, setAssignees] = useState<string[]>([]);
+  const relative = anchor !== ObligationAnchor.FixedDate;
   const pending = create.isPending || update.isPending;
+  const validSchedule = relative
+    ? Number.isInteger(amount) && amount >= 0 && amount <= OFFSET_MAX
+    : dueDate.length === 10;
   const valid =
-    (derived || (title.trim().length > 0 && dueDate.length === 10)) &&
+    (derived || (title.trim().length > 0 && validSchedule)) &&
     Number.isInteger(reminderDays) &&
     reminderDays >= REMINDER_DAYS.min &&
     reminderDays <= REMINDER_DAYS.max;
 
+  const schedule = {
+    anchor,
+    dueDate: relative ? null : dueDate,
+    offsetValue: relative ? joinOffset(amount, direction) : 0,
+    offsetUnit: unit,
+    businessDayRule: rule,
+  };
+
   const submit = () => {
     const desc = description.trim() || null;
+    const effectiveRecurrence = relative ? ObligationRecurrence.None : recurrence;
     if (obligation) {
       update.mutate(
         {
@@ -60,15 +112,19 @@ export function ObligationFormDialog({
             ? {
                 title: null,
                 description: desc,
-                dueDate: null,
                 recurrence: null,
                 reminderDaysBefore: reminderDays,
+                businessDayRule: rule,
+                anchor: null,
+                dueDate: null,
+                offsetValue: null,
+                offsetUnit: null,
               }
             : {
+                ...schedule,
                 title: title.trim(),
                 description: desc,
-                dueDate,
-                recurrence,
+                recurrence: effectiveRecurrence,
                 reminderDaysBefore: reminderDays,
               },
         },
@@ -77,13 +133,13 @@ export function ObligationFormDialog({
     } else {
       create.mutate(
         {
+          ...schedule,
           documentId,
           title: title.trim(),
           description: desc,
-          dueDate,
-          recurrence,
+          recurrence: effectiveRecurrence,
           reminderDaysBefore: reminderDays,
-          assigneeUserId: assignee || null,
+          assigneeUserIds: assignees,
         },
         { onSuccess: onClose },
       );
@@ -121,26 +177,77 @@ export function ObligationFormDialog({
                   onChange={(e) => setTitle(e.target.value)}
                 />
               </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label={t('obligations.dueDate')}>
-                  <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-                </Field>
-                <Field label={t('obligations.recurrence')}>
-                  <Select
-                    value={recurrence}
-                    onChange={(e) => setRecurrence(Number(e.target.value) as ObligationRecurrence)}
-                  >
-                    {enumValues(ObligationRecurrence).map((value) => (
-                      <option key={value} value={value}>
-                        {t(`enums.ObligationRecurrence.${enumName(ObligationRecurrence, value)}`)}
-                      </option>
-                    ))}
-                  </Select>
-                </Field>
-              </div>
+              <Field
+                label={t('obligations.dateFrom')}
+                hint={relative ? t('obligations.relativeHint') : undefined}
+              >
+                <Select
+                  value={anchor}
+                  onChange={(e) => setAnchor(Number(e.target.value) as ObligationAnchor)}
+                >
+                  {enumValues(ObligationAnchor).map((value) => (
+                    <option key={value} value={value}>
+                      {t(`enums.ObligationAnchor.${enumName(ObligationAnchor, value)}`)}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+              {relative ? (
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <Field label={t('obligations.offsetAmount')}>
+                    <Input
+                      type="number"
+                      min={0}
+                      max={OFFSET_MAX}
+                      value={Number.isNaN(amount) ? '' : amount}
+                      onChange={(e) => setAmount(e.target.valueAsNumber)}
+                    />
+                  </Field>
+                  <Field label={t('obligations.offsetUnit')}>
+                    <Select
+                      value={unit}
+                      onChange={(e) => setUnit(Number(e.target.value) as ObligationOffsetUnit)}
+                    >
+                      {enumValues(ObligationOffsetUnit).map((value) => (
+                        <option key={value} value={value}>
+                          {t(`enums.ObligationOffsetUnit.${enumName(ObligationOffsetUnit, value)}`)}
+                        </option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label={t('obligations.offsetDirection')}>
+                    <Select
+                      value={direction}
+                      onChange={(e) => setDirection(e.target.value as OffsetDirection)}
+                    >
+                      <option value="before">{t('obligations.before')}</option>
+                      <option value="after">{t('obligations.after')}</option>
+                    </Select>
+                  </Field>
+                </div>
+              ) : (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label={t('obligations.dueDate')}>
+                    <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+                  </Field>
+                  <Field label={t('obligations.recurrence')}>
+                    <Select
+                      value={recurrence}
+                      onChange={(e) => setRecurrence(Number(e.target.value) as ObligationRecurrence)}
+                    >
+                      {enumValues(ObligationRecurrence).map((value) => (
+                        <option key={value} value={value}>
+                          {t(`enums.ObligationRecurrence.${enumName(ObligationRecurrence, value)}`)}
+                        </option>
+                      ))}
+                    </Select>
+                  </Field>
+                </div>
+              )}
             </>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
+            <BusinessDayRuleSelect value={rule} onChange={setRule} />
             <Field label={t('obligations.reminderDays')} hint={t('obligations.reminderDaysHint')}>
               <Input
                 type="number"
@@ -150,21 +257,12 @@ export function ObligationFormDialog({
                 onChange={(e) => setReminderDays(e.target.valueAsNumber)}
               />
             </Field>
-            {!obligation && (
-              <Field label={t('obligations.assignee')} optional optionalLabel={t('common.optional')}>
-                <Select value={assignee} onChange={(e) => setAssignee(e.target.value)}>
-                  <option value="">{t('obligations.ownerByDefault')}</option>
-                  {members.data
-                    ?.filter((member) => member.isActive)
-                    .map((member) => (
-                      <option key={member.userId} value={member.userId}>
-                        {member.fullName || member.userName || member.email}
-                      </option>
-                    ))}
-                </Select>
-              </Field>
-            )}
           </div>
+          {!obligation && (
+            <Field label={t('obligations.assignees')} optional optionalLabel={t('common.optional')}>
+              <AssigneeChecklist value={assignees} onChange={setAssignees} />
+            </Field>
+          )}
           <Field label={t('obligations.description')} optional optionalLabel={t('common.optional')}>
             <Textarea
               rows={3}

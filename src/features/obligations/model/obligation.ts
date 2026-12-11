@@ -50,3 +50,19 @@ export const byDueDate = (obligations: readonly Obligation[]) => {
   }
   return map;
 };
+
+/** Mirrors ObligationConstants on the server. */
+export const OFFSET_MAX = 3_650;
+export const MAX_ASSIGNEES = 10;
+export const EVIDENCE_ACCEPT = '.pdf,.docx,.png,.jpg,.jpeg';
+
+export type OffsetDirection = 'before' | 'after';
+
+/** A signed offset as the form shows it: an amount and whether it is before or after the contract date. */
+export const splitOffset = (offset: number): { amount: number; direction: OffsetDirection } => ({
+  amount: Math.abs(offset),
+  direction: offset < 0 ? 'before' : 'after',
+});
+
+export const joinOffset = (amount: number, direction: OffsetDirection) =>
+  direction === 'before' ? -amount : amount;

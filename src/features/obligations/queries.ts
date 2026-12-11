@@ -83,9 +83,27 @@ export const useUpdateObligationStatus = () => {
 export const useAssignObligation = () => {
   const { t } = useTranslation();
   return useObligationMutation(
-    (tenantId, input: { id: string; assigneeUserId: string | null }) =>
-      obligationApi.assign(tenantId, input.id, input.assigneeUserId),
+    (tenantId, input: { id: string; assigneeUserIds: string[] }) =>
+      obligationApi.assign(tenantId, input.id, input.assigneeUserIds),
     t('obligations.assigned'),
+  );
+};
+
+export const useAddEvidence = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; file: File }) =>
+      obligationApi.addEvidence(tenantId, input.id, input.file),
+    t('obligations.evidenceAdded'),
+  );
+};
+
+export const useRemoveEvidence = () => {
+  const { t } = useTranslation();
+  return useObligationMutation(
+    (tenantId, input: { id: string; evidenceId: string }) =>
+      obligationApi.removeEvidence(tenantId, input.id, input.evidenceId),
+    t('obligations.evidenceRemoved'),
   );
 };
 

@@ -43,11 +43,14 @@ export const AuditAction = {
   SettingsChanged: 63,
   DepartmentChanged: 64,
   MemberDepartmentChanged: 65,
+  HolidaysChanged: 66,
   ObligationCreated: 70,
   ObligationUpdated: 71,
   ObligationStatusChanged: 72,
   ObligationAssigned: 73,
   ObligationDeleted: 74,
+  ObligationEvidenceAdded: 75,
+  ObligationEvidenceRemoved: 76,
 } as const;
 export type AuditAction = ValueOf<typeof AuditAction>;
 
@@ -161,6 +164,17 @@ export type ObligationStatus = ValueOf<typeof ObligationStatus>;
 
 export const ObligationRecurrence = { None: 0, Monthly: 1, Quarterly: 2, Yearly: 3 } as const;
 export type ObligationRecurrence = ValueOf<typeof ObligationRecurrence>;
+
+/** What a manual obligation's date is counted from: a fixed date or a contract date field. */
+export const ObligationAnchor = { FixedDate: 0, StartDate: 1, EffectiveDate: 2, EndDate: 3 } as const;
+export type ObligationAnchor = ValueOf<typeof ObligationAnchor>;
+
+export const ObligationOffsetUnit = { Days: 0, BusinessDays: 1, Months: 2 } as const;
+export type ObligationOffsetUnit = ValueOf<typeof ObligationOffsetUnit>;
+
+/** What happens to a due date on a weekend or a holiday of the workspace. */
+export const BusinessDayRule = { None: 0, PreviousBusinessDay: 1, NextBusinessDay: 2 } as const;
+export type BusinessDayRule = ValueOf<typeof BusinessDayRule>;
 
 export const MessageRole = { User: 1, Assistant: 2 } as const;
 export type MessageRole = ValueOf<typeof MessageRole>;

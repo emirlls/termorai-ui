@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 import { useWorkspacePermissions } from '@/features/auth/queries';
+import { HolidaysCard } from '@/features/holidays/components/HolidaysCard';
 import { WorkspacePermissions } from '@/shared/domain/permissions';
 import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Badge } from '@/shared/ui/Badge';
@@ -111,6 +112,8 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
       )}
+
+      <HolidaysCard canManage={canManage} />
     </div>
   );
 }

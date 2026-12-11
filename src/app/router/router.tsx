@@ -46,6 +46,8 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <RouteErrorPage />,
     children: [
+      // Public introduction, signed in or not; guests land here from "/".
+      { path: '/welcome', element: page(() => import('@/features/welcome/pages/WelcomePage')) },
       {
         element: <GuestOnly />,
         children: [

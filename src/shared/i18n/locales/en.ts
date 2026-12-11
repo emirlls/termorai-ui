@@ -1210,4 +1210,122 @@ export const en: Translation = {
       ObligationChangeDeclined: 'Obligation change declined',
     },
   },
+  welcome: {
+    pageTitle: 'Contract tracking, with evidence',
+    nav: {
+      label: 'Page sections',
+      journey: 'How it works',
+      features: 'Screens',
+      trust: 'Assurance',
+      guide: 'Guide',
+      signIn: 'Sign in',
+      register: 'Create account',
+      openApp: 'Go to your workspace',
+    },
+    hero: {
+      title: 'Every contract date, tracked with the clause it comes from',
+      text: 'Termorai reads your contracts. It extracts parties, dates and obligations with the clause and page they rest on, flags possible issues and reminds you of deadlines. Your team always makes the call.',
+      primary: 'Create account',
+      secondary: 'Sign in',
+      note: 'The AI runs on your own server; your documents never leave it.',
+    },
+    specimen: {
+      label: 'A contract clause becoming a tracked obligation',
+      document: 'Service Agreement',
+      company: 'Leylek Teknoloji AŞ',
+      clause: 'Clause 3. Term and Renewal',
+      sentence1: 'The agreement starts on 01.01.2026 and',
+      highlight: 'ends on 31.12.2027.',
+      sentence2:
+        'Unless either party gives written notice at least 45 days before the end date, the agreement renews for one-year periods.',
+      field: 'End date',
+      fieldValue: '31.12.2027',
+      source: 'Clause 3, page 1',
+      unverified: 'Unverified',
+      confirmed: 'Confirmed by Emir Leylek',
+      obligation: 'Last day for the non-renewal notice',
+      obligationDate: '16 Nov 2027',
+      obligationRule: '45 days before the end date',
+    },
+    journey: {
+      title: 'The path of a contract',
+      text: 'Every contract you upload goes through the same steps. You see the result of each step and correct it when needed.',
+      upload: 'Upload',
+      uploadText:
+        'Upload a PDF or DOCX contract into a collection; new versions stay under the same document.',
+      extract: 'Extract',
+      extractText: 'Parties, dates, payment and liability fields are extracted with their quote and page.',
+      flag: 'Flag',
+      flagText: "Your workspace's risk rules flag possible issues as findings.",
+      review: 'Review',
+      reviewText:
+        'A person confirms, corrects or rejects each value; anything not confirmed stays “unverified”.',
+      track: 'Track',
+      trackText: 'End and notice dates become obligations, get an assignee and a reminder on time.',
+    },
+    features: {
+      title: 'The screens your team will use every day',
+      text: 'Pick a topic to see its screen. The screenshots use sample data.',
+      tabsLabel: 'Screens',
+      fields: 'Fields with evidence',
+      fieldsText:
+        'Every value sits next to the quote and page it rests on. One click shows it highlighted in the text.',
+      findings: 'Risk findings',
+      findingsText:
+        'Possible issues such as unlimited liability, one-sided price changes or a missing end date are listed by severity.',
+      obligations: 'Obligation tracking',
+      obligationsText:
+        'When a contract field changes, the new date is not applied by itself; the change waits for your approval.',
+      assistant: 'Assistant',
+      assistantText:
+        'Ask questions about your contracts. Answers rest only on the document text and cite the source page.',
+    },
+    trust: {
+      title: 'Why you can rely on it',
+      local: 'Local AI',
+      localText: 'The models run on your own server. No paid external service, and no document leaves it.',
+      human: 'A person has the last word',
+      humanText: 'Every value the AI finds stays “unverified” until a person confirms it.',
+      cited: 'Every answer cites its source',
+      citedText:
+        'When there is no evidence, the assistant does not guess; it says there is not enough evidence.',
+      audit: 'Decisions leave a trail',
+      auditText:
+        'Confirmations, corrections and role changes are kept in the audit log with who made them and when.',
+      disclaimer: 'Termorai does not give legal advice; findings are possible issues that need review.',
+    },
+    guide: {
+      title: 'Quick guide',
+      text: 'Six steps from your first contract to your first tracked date.',
+      whereLabel: 'Where',
+      join: 'Join your workspace',
+      joinText:
+        "Create an account and enter your company's workspace with the invitation link your administrator sends.",
+      joinWhere: 'Create account, then the invitation link',
+      upload: 'Upload a contract',
+      uploadText:
+        'Upload the document into a collection. Follow the processing steps live on the document page.',
+      uploadWhere: 'Documents, Upload document',
+      confirm: 'Confirm the fields',
+      confirmText:
+        'On the Fields tab, check the quote of each value; confirm it if right, correct it if wrong.',
+      confirmWhere: 'Document, Fields',
+      findings: 'Review the findings',
+      findingsText:
+        'Assign possible issues to someone and change their status. Tune the rules to your workspace.',
+      findingsWhere: 'Risk findings, Risk rules',
+      obligations: 'Assign the obligations',
+      obligationsText:
+        'See the dates on the calendar, assign people and approve the obligations the AI suggests.',
+      obligationsWhere: 'Obligations, AI obligation suggestions',
+      ask: 'Ask the assistant',
+      askText:
+        'Ask about one document, a collection or all your contracts; click a source in the answer to open its page.',
+      askWhere: 'Assistant',
+    },
+    cta: {
+      title: 'Upload your first contract and let Termorai track the dates',
+      text: 'Create your account or sign in to your workspace.',
+    },
+  },
 };

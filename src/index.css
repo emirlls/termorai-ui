@@ -272,3 +272,63 @@
     animation-delay: 200ms;
   }
 }
+
+/*
+ * Welcome page specimen: one orchestrated sequence on load. A marker sweeps over the sentence, the extracted field
+ * rises out of it, a route draws to the obligation, and the "unverified" badge gives way to a person's confirmation.
+ * Reduced motion collapses every step to its end state (see the base layer).
+ */
+@layer components {
+  .specimen-mark {
+    background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--accent) 34%, transparent),
+      color-mix(in oklab, var(--accent) 34%, transparent)
+    );
+    background-repeat: no-repeat;
+    background-position: 0 85%;
+    background-size: 100% 0.55em;
+    animation: specimen-mark 900ms cubic-bezier(0.65, 0, 0.35, 1) 500ms backwards;
+  }
+  .specimen-field {
+    animation: rise 640ms cubic-bezier(0.16, 1, 0.3, 1) 1300ms backwards;
+  }
+  .specimen-route {
+    stroke-dasharray: var(--route-length, 1000);
+    animation: draw-route 900ms cubic-bezier(0.65, 0, 0.35, 1) 1800ms both;
+  }
+  .specimen-obligation {
+    animation: rise 640ms cubic-bezier(0.16, 1, 0.3, 1) 2500ms backwards;
+  }
+  .specimen-unverified {
+    animation: specimen-leave 320ms ease-in 3500ms forwards;
+  }
+  .specimen-confirmed {
+    animation: specimen-arrive 420ms cubic-bezier(0.16, 1, 0.3, 1) 3700ms backwards;
+  }
+
+  @keyframes specimen-mark {
+    from {
+      background-size: 0% 0.55em;
+    }
+  }
+  @keyframes specimen-leave {
+    to {
+      opacity: 0;
+      transform: translateY(-4px);
+      visibility: hidden;
+    }
+  }
+  @keyframes specimen-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='specimen-'] {
+    animation-delay: 0ms !important;
+  }
+}

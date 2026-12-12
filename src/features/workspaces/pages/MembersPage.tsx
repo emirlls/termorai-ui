@@ -23,6 +23,7 @@ import { CopyField } from '@/shared/ui/CopyField';
 import { Field, Input, Select } from '@/shared/ui/Form';
 import { ListCard, ListRow } from '@/shared/ui/ListCard';
 import { ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
+import { InvitationMailStatus } from '../components/InvitationMailStatus';
 import { invitationLink } from '../model/invitationLink';
 import { EMAIL_MAX, INVITATION_VALIDITY } from '../model/limits';
 import {
@@ -157,10 +158,13 @@ function InvitationRow({ invitation }: { invitation: WorkspaceInvitation }) {
         </Button>
       </div>
       {invitation.token && (
-        <CopyField
-          value={invitationLink(window.location.origin, invitation.token)}
-          label={t('members.link')}
-        />
+        <>
+          <InvitationMailStatus invitation={invitation} />
+          <CopyField
+            value={invitationLink(window.location.origin, invitation.token)}
+            label={t('members.link')}
+          />
+        </>
       )}
     </li>
   );

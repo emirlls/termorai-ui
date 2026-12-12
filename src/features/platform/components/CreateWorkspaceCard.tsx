@@ -1,6 +1,7 @@
 import { Building2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { InvitationMailStatus } from '@/features/workspaces/components/InvitationMailStatus';
 import { invitationLink } from '@/features/workspaces/model/invitationLink';
 import { EMAIL_MAX, INVITATION_VALIDITY } from '@/features/workspaces/model/limits';
 import { Button } from '@/shared/ui/Button';
@@ -74,11 +75,9 @@ export function CreateWorkspaceCard() {
         {created?.adminInvitation.token && (
           <div className="space-y-2 rounded-xl border border-success/30 bg-success-soft p-3">
             <p className="text-sm font-medium">
-              {t('platform.createdFor', {
-                name: created.workspace.name,
-                email: created.adminInvitation.email,
-              })}
+              {t('platform.createdFor', { name: created.workspace.name })}
             </p>
+            <InvitationMailStatus invitation={created.adminInvitation} />
             <CopyField
               value={invitationLink(window.location.origin, created.adminInvitation.token)}
               label={t('members.link')}

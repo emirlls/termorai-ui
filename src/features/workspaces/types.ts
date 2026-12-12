@@ -31,6 +31,8 @@ export interface WorkspaceInvitation {
   isRevoked: boolean;
   /** The raw token, returned only when the invitation is created. */
   token: string | null;
+  /** Whether the API mailed the invitation to `email`; only meaningful right after creating it. */
+  emailSent: boolean;
 }
 
 export interface WorkspaceInvitationCreateInput {

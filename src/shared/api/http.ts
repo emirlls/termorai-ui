@@ -77,6 +77,15 @@ const toConfig = ({ tenantId, params }: RequestOptions = {}): AxiosRequestConfig
   headers: tenantId ? { [TENANT_HEADER]: tenantId } : undefined,
 });
 
+/**
+ * Configuration of a file download. It must accept any media type: asked for "application/json", ASP.NET Core picks the
+ * JSON formatter and returns the file's name, type and size instead of its bytes, which saves as a broken file.
+ */
+export const downloadConfig = (options?: RequestOptions): AxiosRequestConfig => {
+  const config = toConfig(options);
+  return { ...config, responseType: 'blob', headers: { ...config.headers, Accept: '*/*' } };
+};
+
 /** Unwraps the response body. */
 export const api = {
   get: async <T>(url: string, options?: RequestOptions) => (await http.get<T>(url, toConfig(options))).data,
@@ -90,7 +99,7 @@ export const api = {
     (await http.post<T>(url, form, { ...toConfig(options), timeout: 120_000 })).data,
   /** Files (contracts) come back as blobs so they can be saved without exposing the token in a URL. */
   download: async (url: string, options?: RequestOptions) =>
-    (await http.get<Blob>(url, { ...toConfig(options), responseType: 'blob' })).data,
+    (await http.get<Blob>(url, downloadConfig(options))).data,
 };
 
 /** Route prefix of the Termorai controllers (TermoraiRemoteServiceConsts.RoutePrefix). */

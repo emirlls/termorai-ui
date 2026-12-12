@@ -10,7 +10,8 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { formatDateTime, fromDateTimeLocalInput } from '@/shared/lib/datetime';
 import { enumName, enumValues } from '@/shared/lib/enums';
 import { Card } from '@/shared/ui/Card';
-import { Input, Select } from '@/shared/ui/Form';
+import { Combobox } from '@/shared/ui/Combobox';
+import { Input } from '@/shared/ui/Form';
 import { Pagination } from '@/shared/ui/Pagination';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { Toolbar } from '@/shared/ui/Toolbar';
@@ -39,38 +40,35 @@ export default function AuditPage() {
     <div className="space-y-6">
       <PageHeader icon={<ScrollText />} title={t('audit.title')} description={t('audit.subtitle')} />
       <Toolbar>
-        <Select
+        <Combobox
           aria-label={t('audit.action')}
-          className="w-auto"
-          value={action}
-          onChange={(e) => {
-            setAction(e.target.value === '' ? '' : (Number(e.target.value) as AuditAction));
+          className="w-auto min-w-48"
+          value={action === '' ? '' : String(action)}
+          onChange={(value) => {
+            setAction(value === '' ? '' : (Number(value) as AuditAction));
             reset();
           }}
-        >
-          <option value="">{t('audit.allActions')}</option>
-          {enumValues(AuditAction).map((value) => (
-            <option key={value} value={value}>
-              {t(`enums.AuditAction.${enumName(AuditAction, value)}`)}
-            </option>
-          ))}
-        </Select>
-        <Select
+          emptyLabel={t('audit.allActions')}
+          options={enumValues(AuditAction).map((value) => ({
+            value: String(value),
+            label: t(`enums.AuditAction.${enumName(AuditAction, value)}`),
+          }))}
+        />
+        <Combobox
           aria-label={t('audit.actor')}
-          className="w-auto"
+          className="w-auto min-w-48"
           value={actor}
-          onChange={(e) => {
-            setActor(e.target.value);
+          onChange={(value) => {
+            setActor(value);
             reset();
           }}
-        >
-          <option value="">{t('audit.anyone')}</option>
-          {members.data?.map((member) => (
-            <option key={member.userId} value={member.userId}>
-              {member.fullName || member.userName || member.email}
-            </option>
-          ))}
-        </Select>
+          emptyLabel={t('audit.anyone')}
+          options={(members.data ?? []).map((member) => ({
+            value: member.userId,
+            label: member.fullName || member.userName || member.email || member.userId,
+            keywords: member.email ?? undefined,
+          }))}
+        />
         <Input
           type="datetime-local"
           aria-label={t('audit.from')}

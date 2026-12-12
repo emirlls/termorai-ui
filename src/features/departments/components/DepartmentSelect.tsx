@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Select } from '@/shared/ui/Form';
 import { cn } from '@/shared/lib/cn';
+import { Combobox } from '@/shared/ui/Combobox';
 import { useDepartments } from '../queries';
 
 /** A department, or none; the empty option is labelled by the caller (no department / all departments). */
@@ -10,29 +10,30 @@ export function DepartmentSelect({
   emptyLabel,
   disabled,
   className,
+  id,
 }: {
   value: string | null;
   onChange: (departmentId: string | null) => void;
   emptyLabel?: string;
   disabled?: boolean;
   className?: string;
+  id?: string;
 }) {
   const { t } = useTranslation();
   const departments = useDepartments();
   return (
-    <Select
+    <Combobox
+      id={id}
       aria-label={t('departments.department')}
-      className={cn('w-auto', className)}
+      className={cn('w-auto min-w-44', className)}
       value={value ?? ''}
       disabled={disabled || departments.isPending}
-      onChange={(e) => onChange(e.target.value || null)}
-    >
-      <option value="">{emptyLabel ?? t('departments.none')}</option>
-      {departments.data?.map((department) => (
-        <option key={department.id} value={department.id}>
-          {department.name}
-        </option>
-      ))}
-    </Select>
+      onChange={(departmentId) => onChange(departmentId || null)}
+      emptyLabel={emptyLabel ?? t('departments.none')}
+      options={(departments.data ?? []).map((department) => ({
+        value: department.id,
+        label: department.name,
+      }))}
+    />
   );
 }

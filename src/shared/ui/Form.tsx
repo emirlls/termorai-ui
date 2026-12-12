@@ -13,7 +13,7 @@ import {
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/lib/cn';
 
-const controlBase =
+export const controlBase =
   'w-full rounded-xl border border-border bg-surface text-sm text-foreground shadow-[0_1px_0_rgba(0,0,0,0.02)] placeholder:text-subtle transition-[border,box-shadow] outline-none focus:border-primary focus:ring-4 focus:ring-primary-soft disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-danger aria-[invalid=true]:focus:ring-danger-soft';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(

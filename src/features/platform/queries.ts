@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { platformApi } from './api';
-import type { PlatformWorkspaceCreateInput } from './types';
+import type { PlatformAuditFilter, PlatformWorkspaceCreateInput } from './types';
 
 export const usePlatformWorkspaces = (input: {
   filter?: string;
@@ -11,6 +11,20 @@ export const usePlatformWorkspaces = (input: {
   useQuery({
     queryKey: ['platform', 'workspaces', input],
     queryFn: () => platformApi.list(input),
+    placeholderData: keepPreviousData,
+  });
+
+export const usePlatformUsers = (input: { filter?: string; skipCount?: number; maxResultCount?: number }) =>
+  useQuery({
+    queryKey: ['platform', 'users', input],
+    queryFn: () => platformApi.users(input),
+    placeholderData: keepPreviousData,
+  });
+
+export const usePlatformAudit = (input: PlatformAuditFilter) =>
+  useQuery({
+    queryKey: ['platform', 'audit', input],
+    queryFn: () => platformApi.audit(input),
     placeholderData: keepPreviousData,
   });
 

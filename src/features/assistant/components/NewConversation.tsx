@@ -1,3 +1,4 @@
+import { Combobox } from '@/shared/ui/Combobox';
 import { MessagesSquare, Send } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,7 @@ import { paths } from '@/shared/config/paths';
 import { ConversationScope, DocumentStatus } from '@/shared/domain/enums';
 import { Button } from '@/shared/ui/Button';
 import { Card, CardContent, CardHeader } from '@/shared/ui/Card';
-import { Field, Select, Textarea } from '@/shared/ui/Form';
+import { Field, Textarea } from '@/shared/ui/Form';
 import { Segmented } from '@/shared/ui/Segmented';
 import { QUESTION_MAX } from '../model/conversation';
 import { useStartConversation } from '../queries';
@@ -81,26 +82,25 @@ export function NewConversation() {
           )}
           {scope === ConversationScope.Document && (
             <Field label={t('assistant.document')} hint={t('assistant.documentHint')}>
-              <Select value={documentId} onChange={(e) => setDocumentId(e.target.value)}>
-                <option value="">{t('assistant.pickDocument')}</option>
-                {answerable.map((document) => (
-                  <option key={document.id} value={document.id}>
-                    {document.title}
-                  </option>
-                ))}
-              </Select>
+              <Combobox
+                value={documentId}
+                onChange={setDocumentId}
+                emptyLabel={t('assistant.pickDocument')}
+                options={answerable.map((document) => ({ value: document.id, label: document.title }))}
+              />
             </Field>
           )}
           {scope === ConversationScope.Collection && (
             <Field label={t('assistant.collection')}>
-              <Select value={collectionId} onChange={(e) => setCollectionId(e.target.value)}>
-                <option value="">{t('upload.pickCollection')}</option>
-                {collections.data?.items.map((collection) => (
-                  <option key={collection.id} value={collection.id}>
-                    {collection.name}
-                  </option>
-                ))}
-              </Select>
+              <Combobox
+                value={collectionId}
+                onChange={setCollectionId}
+                emptyLabel={t('upload.pickCollection')}
+                options={(collections.data?.items ?? []).map((collection) => ({
+                  value: collection.id,
+                  label: collection.name,
+                }))}
+              />
             </Field>
           )}
           <Field label={t('assistant.question')}>

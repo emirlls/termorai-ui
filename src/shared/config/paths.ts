@@ -36,6 +36,8 @@ export const paths = {
   audit: '/audit',
   administration: '/administration',
   platform: '/platform',
+  platformUsers: '/platform/users',
+  platformAudit: '/platform/audit',
 } as const;
 
 /** The sections of a document page. */

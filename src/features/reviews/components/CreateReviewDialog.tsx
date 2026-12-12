@@ -57,7 +57,7 @@ export function CreateReviewDialog({ documentId, onClose }: { documentId: string
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label={t('reviews.assignee')}>
-              <MemberSelect value={assignee} onChange={(e) => setAssignee(e.target.value)} />
+              <MemberSelect value={assignee} onChange={setAssignee} />
             </Field>
             <Field label={t('reviews.dueDate')} optional optionalLabel={t('common.optional')}>
               <Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} />

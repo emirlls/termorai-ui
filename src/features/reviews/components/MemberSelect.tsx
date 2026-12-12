@@ -1,25 +1,37 @@
-import { forwardRef, type SelectHTMLAttributes } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWorkspaceMembers } from '@/features/workspaces/queries';
-import { Select } from '@/shared/ui/Form';
+import { Combobox } from '@/shared/ui/Combobox';
 
-/** Active members of the workspace, with "nobody" first. The API checks that the person may read the document. */
-export const MemberSelect = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(
-  (props, ref) => {
-    const { t } = useTranslation();
-    const members = useWorkspaceMembers();
-    return (
-      <Select ref={ref} {...props}>
-        <option value="">{t('reviews.nobody')}</option>
-        {members.data
-          ?.filter((member) => member.isActive)
-          .map((member) => (
-            <option key={member.userId} value={member.userId}>
-              {member.fullName || member.userName || member.email}
-            </option>
-          ))}
-      </Select>
-    );
-  },
-);
-MemberSelect.displayName = 'MemberSelect';
+/** Active members of the workspace, searchable, with "nobody" first. The API checks that the person may read the document. */
+export function MemberSelect({
+  value,
+  onChange,
+  id,
+  ...aria
+}: {
+  value: string;
+  onChange: (userId: string) => void;
+  id?: string;
+  'aria-invalid'?: boolean;
+  'aria-describedby'?: string;
+}) {
+  const { t } = useTranslation();
+  const members = useWorkspaceMembers();
+  return (
+    <Combobox
+      id={id}
+      {...aria}
+      value={value}
+      onChange={onChange}
+      emptyLabel={t('reviews.nobody')}
+      disabled={members.isPending}
+      options={(members.data ?? [])
+        .filter((member) => member.isActive)
+        .map((member) => ({
+          value: member.userId,
+          label: member.fullName || member.userName || member.email || member.userId,
+          keywords: member.email ?? undefined,
+        }))}
+    />
+  );
+}

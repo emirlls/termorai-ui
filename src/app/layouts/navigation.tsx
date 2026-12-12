@@ -184,7 +184,11 @@ export function useNavigation(): NavSection[] {
     sections.push({
       key: 'platform',
       title: t('nav.platformGroup'),
-      items: [{ to: paths.platform, label: t('nav.platformWorkspaces'), icon: <Building2 /> }],
+      items: [
+        { to: paths.platform, label: t('nav.platformWorkspaces'), icon: <Building2 />, end: true },
+        { to: paths.platformUsers, label: t('nav.platformUsers'), icon: <Users /> },
+        { to: paths.platformAudit, label: t('nav.platformAudit'), icon: <ScrollText /> },
+      ],
     });
   }
 

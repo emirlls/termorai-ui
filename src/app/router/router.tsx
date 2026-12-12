@@ -100,6 +100,22 @@ export const router = createBrowserRouter([
                 ),
               },
               {
+                path: '/platform/users',
+                element: (
+                  <RequirePermission permission={PlatformPermissions.Default}>
+                    {page(() => import('@/features/platform/pages/PlatformUsersPage'))}
+                  </RequirePermission>
+                ),
+              },
+              {
+                path: '/platform/audit',
+                element: (
+                  <RequirePermission permission={PlatformPermissions.Default}>
+                    {page(() => import('@/features/platform/pages/PlatformAuditPage'))}
+                  </RequirePermission>
+                ),
+              },
+              {
                 element: <RequireWorkspace />,
                 children: [
                   {

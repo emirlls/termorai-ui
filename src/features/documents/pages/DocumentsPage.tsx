@@ -1,3 +1,4 @@
+import { Combobox } from '@/shared/ui/Combobox';
 import { FileText, Upload } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -68,19 +69,17 @@ export default function DocumentsPage() {
           placeholder={t('documents.searchPlaceholder')}
           className="sm:max-w-xs"
         />
-        <Select
+        <Combobox
           aria-label={t('documents.collection')}
-          className="w-auto"
+          className="w-auto min-w-48"
           value={collectionId}
-          onChange={(e) => resetPage(setCollectionId)(e.target.value)}
-        >
-          <option value="">{t('documents.allCollections')}</option>
-          {collections.data?.items.map((collection) => (
-            <option key={collection.id} value={collection.id}>
-              {collection.name}
-            </option>
-          ))}
-        </Select>
+          onChange={resetPage(setCollectionId)}
+          emptyLabel={t('documents.allCollections')}
+          options={(collections.data?.items ?? []).map((collection) => ({
+            value: collection.id,
+            label: collection.name,
+          }))}
+        />
         <Select
           aria-label={t('documents.status')}
           className="w-auto"

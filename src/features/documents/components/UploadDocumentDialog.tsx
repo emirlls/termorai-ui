@@ -1,3 +1,4 @@
+import { Combobox } from '@/shared/ui/Combobox';
 import { Upload } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,7 @@ import { useWorkspaceSettings } from '@/features/workspaces/queries';
 import { paths } from '@/shared/config/paths';
 import { Button } from '@/shared/ui/Button';
 import { Dialog, DialogContent } from '@/shared/ui/Dialog';
-import { Field, Input, Select } from '@/shared/ui/Form';
+import { Field, Input } from '@/shared/ui/Form';
 import { checkUpload, defaultTitle, DOCUMENT_TITLE_MAX } from '../model/upload';
 import { useUploadDocument } from '../queries';
 import { FilePicker } from './FilePicker';
@@ -84,14 +85,15 @@ export function UploadDocumentDialog({
         <div className="space-y-4">
           {!fixedCollectionId && (
             <Field label={t('upload.collection')}>
-              <Select value={collectionId} onChange={(e) => setCollectionId(e.target.value)}>
-                <option value="">{t('upload.pickCollection')}</option>
-                {collections.data?.items.map((collection) => (
-                  <option key={collection.id} value={collection.id}>
-                    {collection.name}
-                  </option>
-                ))}
-              </Select>
+              <Combobox
+                value={collectionId}
+                onChange={setCollectionId}
+                emptyLabel={t('upload.pickCollection')}
+                options={(collections.data?.items ?? []).map((collection) => ({
+                  value: collection.id,
+                  label: collection.name,
+                }))}
+              />
             </Field>
           )}
           <Field label={t('upload.file')} error={problemText(problem)}>

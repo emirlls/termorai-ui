@@ -1,3 +1,4 @@
+import { Combobox } from '@/shared/ui/Combobox';
 import { FileText, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -9,7 +10,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { enumName } from '@/shared/lib/enums';
 import { Button } from '@/shared/ui/Button';
 import { Card, CardContent } from '@/shared/ui/Card';
-import { Input, Select } from '@/shared/ui/Form';
+import { Input } from '@/shared/ui/Form';
 import { Segmented } from '@/shared/ui/Segmented';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { SEARCH_QUERY_MAX, SEARCH_RESULT_COUNT } from '../model/limits';
@@ -69,19 +70,17 @@ export default function SearchPage() {
                   label: t(`enums.SearchMode.${enumName(SearchMode, value)}`),
                 }))}
               />
-              <Select
+              <Combobox
                 aria-label={t('search.collection')}
-                className="w-auto"
+                className="w-auto min-w-48"
                 value={collectionId}
-                onChange={(e) => setCollectionId(e.target.value)}
-              >
-                <option value="">{t('documents.allCollections')}</option>
-                {collections.data?.items.map((collection) => (
-                  <option key={collection.id} value={collection.id}>
-                    {collection.name}
-                  </option>
-                ))}
-              </Select>
+                onChange={setCollectionId}
+                emptyLabel={t('documents.allCollections')}
+                options={(collections.data?.items ?? []).map((collection) => ({
+                  value: collection.id,
+                  label: collection.name,
+                }))}
+              />
             </div>
           </form>
         </CardContent>

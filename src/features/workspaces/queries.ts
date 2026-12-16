@@ -9,6 +9,7 @@ import type { WorkspaceInvitationCreateInput, WorkspaceSettingsUpdateInput } fro
 
 export const workspaceKeys = {
   memberships: () => ['workspaces', 'mine'] as const,
+  onboarding: () => ['workspaces', 'onboarding'] as const,
   /** Everything read inside one workspace; dropped as a whole when the user switches. */
   scope: (tenantId: string) => ['workspace', tenantId] as const,
   members: (tenantId: string, includeInactive: boolean) =>
@@ -127,6 +128,27 @@ export const useAcceptInvitation = () => {
       select(membership.tenantId);
     },
     meta: { successMessage: t('join.joined') },
+  });
+};
+
+export const useWorkspaceOnboarding = () =>
+  useQuery({ queryKey: workspaceKeys.onboarding(), queryFn: workspaceApi.getOnboarding });
+
+/** Opens the user's own company workspace and switches to it, like accepting an invitation does. */
+export const useCreateOwnWorkspace = () => {
+  const queryClient = useQueryClient();
+  const select = useWorkspaceStore((s) => s.select);
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (name: string) => workspaceApi.createOwn(name),
+    onSuccess: async (membership) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: workspaceKeys.memberships() }),
+        queryClient.invalidateQueries({ queryKey: workspaceKeys.onboarding() }),
+      ]);
+      select(membership.tenantId);
+    },
+    meta: { successMessage: t('onboarding.created') },
   });
 };
 

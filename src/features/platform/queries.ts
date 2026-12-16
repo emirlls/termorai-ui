@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { platformApi } from './api';
-import type { PlatformAuditFilter, PlatformWorkspaceCreateInput } from './types';
+import type { PlatformAuditFilter, PlatformSettings, PlatformWorkspaceCreateInput } from './types';
 
 export const usePlatformWorkspaces = (input: {
   filter?: string;
@@ -27,6 +27,21 @@ export const usePlatformAudit = (input: PlatformAuditFilter) =>
     queryFn: () => platformApi.audit(input),
     placeholderData: keepPreviousData,
   });
+
+const settingsKey = ['platform', 'settings'] as const;
+
+export const usePlatformSettings = () =>
+  useQuery({ queryKey: settingsKey, queryFn: platformApi.getSettings });
+
+export const useUpdatePlatformSettings = () => {
+  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  return useMutation({
+    mutationFn: (input: PlatformSettings) => platformApi.updateSettings(input),
+    onSuccess: (settings) => queryClient.setQueryData(settingsKey, settings),
+    meta: { successMessage: t('platform.settings.saved') },
+  });
+};
 
 export const useCreatePlatformWorkspace = () => {
   const queryClient = useQueryClient();

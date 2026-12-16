@@ -52,3 +52,8 @@ export interface WorkspaceSettingsUpdateInput {
   maxUploadSizeInMegabytes: number;
   archivedRetentionDays: number;
 }
+
+/** Whether a signed-in user without a workspace may open their own (platform setting, and no workspace yet). */
+export interface WorkspaceOnboarding {
+  canCreateWorkspace: boolean;
+}

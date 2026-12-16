@@ -217,6 +217,15 @@ export const tr = {
       'Çalışma alanları davetle açılır. Yöneticinizden gelen davet bağlantısını açın ya da davet kodunu girin.',
     haveInvitation: 'Davet kodum var',
   },
+  onboarding: {
+    title: 'Şirketinizi ekleyin',
+    text: 'Şirketinizin adını girin; çalışma alanınız hemen açılsın ve yöneticisi siz olun. Ekibinizi sonra davet edebilirsiniz.',
+    company: 'Şirket adı',
+    companyHint: 'Çalışma alanının adı olarak görünür; sonra değiştirilebilir.',
+    companyPlaceholder: 'Örn. Leylek Teknoloji AŞ',
+    create: 'Çalışma alanını aç',
+    created: 'Çalışma alanınız açıldı.',
+  },
   join: {
     title: 'Çalışma alanına katılın',
     text: 'Davet, e-posta adresinize özeldir. Bu hesabın doğrulanmış adresi davetle eşleşmelidir.',
@@ -980,6 +989,13 @@ export const tr = {
     created: 'Çalışma alanı oluşturuldu.',
     createdFor: '“{{name}}” oluşturuldu.',
     linkOnce: 'Bağlantı yalnızca şimdi gösterilir; gerekirse kopyalayıp yöneticiye iletin.',
+    settings: {
+      title: 'Platform ayarları',
+      selfService: 'Davetsiz kullanım (demo)',
+      selfServiceText:
+        'Açıkken kayıt olan kullanıcı şirket adını girip kendi çalışma alanını hemen açar. Kapalıyken yalnızca davetle girilir.',
+      saved: 'Platform ayarı kaydedildi.',
+    },
     users: {
       title: 'Tüm kullanıcılar',
       subtitle: 'Platformdaki her hesap ve üye olduğu çalışma alanları.',

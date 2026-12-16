@@ -216,6 +216,15 @@ export const en: Translation = {
       'Workspaces are joined by invitation. Open the link your administrator sent you or enter the code.',
     haveInvitation: 'I have an invitation',
   },
+  onboarding: {
+    title: 'Add your company',
+    text: 'Enter your company name to open your workspace right away, with you as its administrator. You can invite your team later.',
+    company: 'Company name',
+    companyHint: 'Shown as the workspace name.',
+    companyPlaceholder: 'e.g. Leylek Teknoloji AŞ',
+    create: 'Open workspace',
+    created: 'Your workspace is open.',
+  },
   join: {
     title: 'Join a workspace',
     text: 'An invitation belongs to one email address. This account’s confirmed address must match it.',
@@ -979,6 +988,13 @@ export const en: Translation = {
     created: 'Workspace created.',
     createdFor: '“{{name}}” was created.',
     linkOnce: 'The link is shown only now; copy it and pass it to the administrator if needed.',
+    settings: {
+      title: 'Platform settings',
+      selfService: 'Use without an invitation (demo)',
+      selfServiceText:
+        'When on, a newly registered user enters their company name and opens their own workspace at once. When off, users join by invitation only.',
+      saved: 'Platform setting saved.',
+    },
     users: {
       title: 'All users',
       subtitle: 'Every account of the platform and the workspaces it belongs to.',

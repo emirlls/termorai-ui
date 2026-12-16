@@ -62,3 +62,8 @@ export interface PlatformAuditFilter {
   skipCount?: number;
   maxResultCount?: number;
 }
+
+export interface PlatformSettings {
+  /** A signed-in user without a workspace may open their own company workspace without an invitation. */
+  selfServiceWorkspaces: boolean;
+}

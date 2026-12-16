@@ -12,6 +12,7 @@ import { Pagination } from '@/shared/ui/Pagination';
 import { SearchField } from '@/shared/ui/SearchField';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
 import { CreateWorkspaceCard } from '../components/CreateWorkspaceCard';
+import { PlatformSettingsCard } from '../components/PlatformSettingsCard';
 import { usePlatformWorkspaces } from '../queries';
 
 /** The platform admin's view of every workspace; contract data stays inside each workspace. */
@@ -66,9 +67,12 @@ export default function PlatformWorkspacesPage() {
             </>
           )}
         </div>
-        <Can permission={PlatformPermissions.Manage} scope="host">
-          <CreateWorkspaceCard />
-        </Can>
+        <div className="space-y-6">
+          <PlatformSettingsCard />
+          <Can permission={PlatformPermissions.Manage} scope="host">
+            <CreateWorkspaceCard />
+          </Can>
+        </div>
       </div>
     </div>
   );

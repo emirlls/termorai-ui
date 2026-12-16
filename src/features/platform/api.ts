@@ -3,6 +3,7 @@ import type { PagedResult } from '@/shared/api/types';
 import type {
   PlatformAuditEntry,
   PlatformAuditFilter,
+  PlatformSettings,
   PlatformUser,
   PlatformWorkspace,
   PlatformWorkspaceCreated,
@@ -16,6 +17,9 @@ export const platformApi = {
   list: (params: { filter?: string; skipCount?: number; maxResultCount?: number }) =>
     api.get<PagedResult<PlatformWorkspace>>(BASE, { params }),
   create: (input: PlatformWorkspaceCreateInput) => api.post<PlatformWorkspaceCreated>(BASE, input),
+  getSettings: () => api.get<PlatformSettings>(`${TERMORAI}/platform/settings`),
+  updateSettings: (input: PlatformSettings) =>
+    api.put<PlatformSettings>(`${TERMORAI}/platform/settings`, input),
   users: (params: { filter?: string; skipCount?: number; maxResultCount?: number }) =>
     api.get<PagedResult<PlatformUser>>(`${TERMORAI}/platform/users`, { params }),
   audit: (params: PlatformAuditFilter) =>

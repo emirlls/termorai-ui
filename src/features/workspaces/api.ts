@@ -5,6 +5,7 @@ import type {
   WorkspaceInvitationCreateInput,
   WorkspaceMember,
   WorkspaceMembership,
+  WorkspaceOnboarding,
   WorkspaceSettings,
   WorkspaceSettingsUpdateInput,
 } from './types';
@@ -34,6 +35,12 @@ export const workspaceApi = {
   /** The invitation's token identifies the workspace; the user's confirmed email must match the invitation. */
   accept: (token: string) =>
     api.post<WorkspaceMembership>(`${TERMORAI}/workspace-invitations/accept`, { token }),
+
+  /** Host context: whether the user may open their own workspace without an invitation. */
+  getOnboarding: () => api.get<WorkspaceOnboarding>(`${TERMORAI}/workspaces/onboarding`),
+
+  /** Opens the user's company workspace; they become its administrator. */
+  createOwn: (name: string) => api.post<WorkspaceMembership>(`${TERMORAI}/workspaces/onboarding`, { name }),
 
   getSettings: (tenantId: string) =>
     api.get<WorkspaceSettings>(`${TERMORAI}/workspace-settings`, { tenantId }),

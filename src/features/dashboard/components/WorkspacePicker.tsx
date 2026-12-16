@@ -1,8 +1,9 @@
 import { Building2, MailOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { CreateOwnWorkspaceCard } from '@/features/workspaces/components/CreateOwnWorkspaceCard';
 import { WorkspaceMark } from '@/features/workspaces/components/WorkspaceMark';
 import { workspaceLabel } from '@/features/workspaces/model/limits';
-import { useCurrentWorkspace } from '@/features/workspaces/queries';
+import { useCurrentWorkspace, useWorkspaceOnboarding } from '@/features/workspaces/queries';
 import { useWorkspaceStore } from '@/features/workspaces/workspaceStore';
 import { paths } from '@/shared/config/paths';
 import { WorkspaceRole } from '@/shared/domain/enums';
@@ -10,6 +11,23 @@ import { formatDate } from '@/shared/lib/datetime';
 import { enumName } from '@/shared/lib/enums';
 import { ButtonLink } from '@/shared/ui/Button';
 import { EmptyState, ErrorState, PageHeader, Skeleton } from '@/shared/ui/States';
+
+/** No workspace yet: open one for the company when the platform allows it, otherwise wait for an invitation. */
+function NoWorkspace() {
+  const { t } = useTranslation();
+  const onboarding = useWorkspaceOnboarding();
+
+  if (onboarding.isPending) return <Skeleton className="h-64" />;
+  if (onboarding.data?.canCreateWorkspace) return <CreateOwnWorkspaceCard />;
+  return (
+    <EmptyState
+      icon={<MailOpen />}
+      title={t('workspaces.noneTitle')}
+      description={t('workspaces.noneText')}
+      action={<ButtonLink to={paths.acceptInvitation}>{t('workspaces.haveInvitation')}</ButtonLink>}
+    />
+  );
+}
 
 /** The user's workspaces to choose from, or how to get into one when there is none yet. */
 export function WorkspacePicker() {
@@ -21,16 +39,7 @@ export function WorkspacePicker() {
   if (memberships.isError)
     return <ErrorState error={memberships.error} onRetry={() => memberships.refetch()} />;
 
-  if (memberships.data.length === 0) {
-    return (
-      <EmptyState
-        icon={<MailOpen />}
-        title={t('workspaces.noneTitle')}
-        description={t('workspaces.noneText')}
-        action={<ButtonLink to={paths.acceptInvitation}>{t('workspaces.haveInvitation')}</ButtonLink>}
-      />
-    );
-  }
+  if (memberships.data.length === 0) return <NoWorkspace />;
 
   return (
     <div className="space-y-6">
